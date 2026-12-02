@@ -75,5 +75,9 @@ const altEn = new URL(switchLangPath(path, 'en'), SITE.site).toString();
     <SiteFooter lang={lang} />
     <ActionBar lang={lang} />
     <BranchPicker lang={lang} />
+    <script>
+      import { initContactTracking } from '~/scripts/track';
+      initContactTracking();
+    </script>
   </body>
 </html>

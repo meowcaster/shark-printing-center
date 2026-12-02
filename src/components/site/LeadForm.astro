@@ -44,6 +44,7 @@ const labels = {
 
 <form
   data-lead-form
+  data-form-id={id}
   data-whatsapp={whatsapp}
   data-email={email}
   data-subject={subject}
@@ -111,6 +112,8 @@ const labels = {
 </form>
 
 <script>
+  import { track } from '~/scripts/track';
+
   const PHONE = /^\+?[\d\s-]{8,20}$/;
 
   document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
@@ -170,6 +173,7 @@ const labels = {
         status.textContent = labels.sentWhatsapp;
       }
       status.hidden = false;
+      track('generate_lead', { form: form.dataset.formId || 'form', method: via });
     });
   });
 </script>

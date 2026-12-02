@@ -67,7 +67,7 @@ const pages = [
               </a>
               <p class="text-sm text-white/70">{b.address[lang]}</p>
               {b.phone && (
-                <a href={telLink(b.phone)} class="text-sm text-white/90 hover:text-white" dir="ltr">
+                <a href={telLink(b.phone)} data-track="call" data-branch={b.slug} class="text-sm text-white/90 hover:text-white" dir="ltr">
                   {prettyPhone(b.phone, 'en')}
                 </a>
               )}

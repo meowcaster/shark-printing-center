@@ -59,6 +59,7 @@ const labels = {
         business.branches.map((b) => (
           <li
             data-branch
+            data-slug={b.slug}
             data-wa={b.whatsapp}
             data-tel={telLink(b.phone)}
             data-map={directionsLink(b)}
@@ -168,6 +169,8 @@ const labels = {
           a.removeAttribute('href');
           a.setAttribute('aria-disabled', 'true');
         }
+        a.dataset.track = mode === 'map' ? 'directions' : mode;
+        a.dataset.branch = li.dataset.slug || '';
         if (mode === 'call') {
           a.removeAttribute('target');
           a.removeAttribute('rel');

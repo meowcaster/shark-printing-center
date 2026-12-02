@@ -64,7 +64,7 @@ const { lang, heading = true, map = true } = Astro.props;
           </dl>
           {b.phone && (
             <p class="mt-3">
-              <a href={telLink(b.phone)} class="inline-flex min-h-10 items-center gap-2 font-semibold text-heading hover:text-primary" dir="ltr">
+              <a href={telLink(b.phone)} data-track="call" data-branch={b.slug} class="inline-flex min-h-10 items-center gap-2 font-semibold text-heading hover:text-primary" dir="ltr">
                 <Icon name="tabler:phone" class="size-5 text-primary" aria-hidden="true" />
                 {prettyPhone(b.phone, 'en')}
               </a>
@@ -75,6 +75,8 @@ const { lang, heading = true, map = true } = Astro.props;
             {b.whatsapp && (
               <a
                 href={waLink(b.whatsapp, ui.picker.defaultText[lang])}
+                data-track="whatsapp"
+                data-branch={b.slug}
                 target="_blank"
                 rel="noopener"
                 class="btn-wa col-span-2 min-h-12"
@@ -84,12 +86,12 @@ const { lang, heading = true, map = true } = Astro.props;
               </a>
             )}
             {b.phone && (
-              <a href={telLink(b.phone)} class="btn-ghost min-h-12 px-3">
+              <a href={telLink(b.phone)} data-track="call" data-branch={b.slug} class="btn-ghost min-h-12 px-3">
                 <Icon name="tabler:phone" class="size-5" aria-hidden="true" />
                 {ui.cta.callShort[lang]}
               </a>
             )}
-            <a href={directionsLink(b)} target="_blank" rel="noopener" class="btn-ghost min-h-12 px-3">
+            <a href={directionsLink(b)} data-track="directions" data-branch={b.slug} target="_blank" rel="noopener" class="btn-ghost min-h-12 px-3">
               <Icon name="tabler:directions" class="size-5" aria-hidden="true" />
               {ui.cta.directions[lang]}
             </a>

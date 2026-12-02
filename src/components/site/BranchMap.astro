@@ -175,8 +175,8 @@ const labels = {
           <strong style="font-size:1rem">${esc(b.name)}</strong>
           <div style="color:#4f5b6b;margin:2px 0 10px">${esc(b.address)}</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
-            ${b.whatsapp ? `<a class="pop-btn" style="background:var(--wa);color:var(--wa-ink)" href="${b.whatsapp}" target="_blank" rel="noopener">${esc(labels.whatsapp)}</a>` : ''}
-            <a class="pop-btn" style="background:#f1f5f8;color:#0d1726" href="${b.directions}" target="_blank" rel="noopener">${esc(labels.directions)}</a>
+            ${b.whatsapp ? `<a class="pop-btn" data-track="whatsapp" data-branch="${b.slug}" style="background:var(--wa);color:var(--wa-ink)" href="${b.whatsapp}" target="_blank" rel="noopener">${esc(labels.whatsapp)}</a>` : ''}
+            <a class="pop-btn" data-track="directions" data-branch="${b.slug}" style="background:#f1f5f8;color:#0d1726" href="${b.directions}" target="_blank" rel="noopener">${esc(labels.directions)}</a>
             ${b.slug === focus ? '' : `<a class="pop-btn" style="color:var(--aw-color-primary)" href="${b.page}">${esc(labels.page)}</a>`}
           </div>
         </div>`;

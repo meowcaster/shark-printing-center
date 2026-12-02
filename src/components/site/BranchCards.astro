@@ -3,17 +3,21 @@ import { Icon } from 'astro-icon/components';
 import { business } from '~/data/business';
 import { href, ui, type Lang } from '~/i18n/ui';
 import { directionsLink, formatHours, prettyPhone, telLink, waLink } from '~/utils/biz';
+import BranchMap from './BranchMap.astro';
 
 export interface Props {
   lang: Lang;
   heading?: boolean;
+  /** Show the map of all branches above the cards. */
+  map?: boolean;
 }
-const { lang, heading = true } = Astro.props;
+const { lang, heading = true, map = true } = Astro.props;
 ---
 
 <section id="branches" class="wrap py-16 md:py-24">
   {heading && <h2 class="text-3xl font-bold md:text-4xl">{ui.sections.branches[lang]}</h2>}
-  <ul class:list={['grid gap-5 md:grid-cols-2 lg:grid-cols-3', heading && 'mt-10 md:mt-12']} data-branch-cards>
+  {map && <BranchMap lang={lang} class={heading ? 'mt-10 md:mt-12' : ''} />}
+  <ul class:list={['grid gap-5 md:grid-cols-2 lg:grid-cols-3', (heading || map) && 'mt-6 md:mt-8']} data-branch-cards>
     {
       business.branches.map((b) => (
         <li

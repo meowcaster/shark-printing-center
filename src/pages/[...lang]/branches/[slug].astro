@@ -4,10 +4,11 @@ import Layout from '~/layouts/Layout.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import PageHeader from '~/components/site/PageHeader.astro';
 import ClosingCta from '~/components/site/ClosingCta.astro';
+import BranchMap from '~/components/site/BranchMap.astro';
 
 import { business, type Branch } from '~/data/business';
 import { href, toLang, ui } from '~/i18n/ui';
-import { directionsLink, formatHours, mapEmbed, prettyPhone, telLink, waLink } from '~/utils/biz';
+import { directionsLink, formatHours, prettyPhone, telLink, waLink } from '~/utils/biz';
 import { branchSchema } from '~/utils/schema';
 
 export function getStaticPaths() {
@@ -19,7 +20,7 @@ export function getStaticPaths() {
 
 const lang = toLang(Astro.params.lang);
 const { branch } = Astro.props as { branch: Branch };
-const embed = mapEmbed(branch);
+const gps = branch.geo ? `${branch.geo.lat.toFixed(6)}, ${branch.geo.lng.toFixed(6)}` : '';
 const others = business.branches.filter((b) => b.slug !== branch.slug);
 ---
 
@@ -97,19 +98,29 @@ const others = business.branches.filter((b) => b.slug !== branch.slug);
       </ul>
     </div>
 
-    {
-      embed && (
-        <div class="overflow-hidden rounded-3xl border border-heading/10 bg-surface">
-          <iframe
-            src={embed}
-            title={`${ui.branch.map[lang]}: ${branch.name[lang]}`}
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            class="aspect-[4/3] h-full min-h-80 w-full border-0"
-          />
-        </div>
-      )
-    }
+    <div>
+      <BranchMap lang={lang} focus={branch.slug} />
+      {
+        gps && (
+          <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <Icon name="tabler:current-location" class="size-5 text-primary" aria-hidden="true" />
+            <span class="text-muted">{ui.map.gps[lang]}:</span>
+            <a href={branch.mapUrl} target="_blank" rel="noopener" dir="ltr" class="font-semibold text-heading tabular-nums hover:text-primary">
+              {gps}
+            </a>
+            <button
+              type="button"
+              data-copy={gps}
+              data-copied={ui.map.copied[lang]}
+              class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-heading/15 px-3 text-sm font-medium hover:border-primary hover:text-primary"
+            >
+              <Icon name="tabler:copy" class="size-4" aria-hidden="true" />
+              <span data-copy-label>{ui.map.copy[lang]}</span>
+            </button>
+          </p>
+        )
+      }
+    </div>
   </div>
 
   <ClosingCta lang={lang} />
@@ -118,4 +129,21 @@ const others = business.branches.filter((b) => b.slug !== branch.slug);
 <script>
   import { paintOpenStatus } from '~/scripts/branches';
   paintOpenStatus();
+
+  // Copy GPS coordinates (for delivery drivers, taxis, sharing)
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy || '');
+        const label = btn.querySelector('[data-copy-label]');
+        if (label) {
+          const before = label.textContent;
+          label.textContent = btn.dataset.copied || '';
+          setTimeout(() => (label.textContent = before), 2000);
+        }
+      } catch {
+        /* clipboard blocked: the coordinates stay visible to copy by hand */
+      }
+    });
+  });
 </script>

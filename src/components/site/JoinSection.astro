@@ -1,0 +1,54 @@
+---
+// Two doors on the home page: people who want a job, and businesses that want to work with Shark.
+import { Icon } from 'astro-icon/components';
+import { href, ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const doors = [
+  {
+    icon: 'tabler:users',
+    ink: 'bg-ink-m text-white',
+    title: ui.join.careersTitle[lang],
+    text: ui.join.careersLead[lang],
+    cta: ui.join.careersCta[lang],
+    to: href('/careers', lang),
+  },
+  {
+    icon: 'tabler:heart-handshake',
+    ink: 'bg-ink-c text-white',
+    title: ui.join.partnersTitle[lang],
+    text: ui.join.partnersLead[lang],
+    cta: ui.join.partnersCta[lang],
+    to: href('/partners', lang),
+  },
+];
+---
+
+<section class="bg-surface">
+  <div class="wrap py-16 md:py-24">
+    <h2 class="text-3xl font-bold md:text-4xl">{ui.join.section[lang]}</h2>
+    <div class="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
+      {
+        doors.map((d) => (
+          <a
+            href={d.to}
+            class="group flex flex-col rounded-3xl border border-heading/10 bg-white p-7 transition-colors hover:border-primary md:p-8"
+          >
+            <span class:list={['inline-flex size-14 items-center justify-center rounded-2xl', d.ink]}>
+              <Icon name={d.icon} class="size-7" aria-hidden="true" />
+            </span>
+            <h3 class="mt-5 text-2xl font-bold group-hover:text-primary">{d.title}</h3>
+            <p class="mt-2 text-muted">{d.text}</p>
+            <span class="mt-6 inline-flex items-center font-semibold text-primary underline decoration-2 underline-offset-8">
+              {d.cta}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

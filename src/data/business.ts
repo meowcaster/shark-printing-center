@@ -118,6 +118,36 @@ export const business = {
     area: { ar: 'داخل بورفؤاد وبورسعيد', en: 'in Port Fouad and Port Said' } as T, // TODO: confirm delivery area
   },
 
+  /** "Work with us" form: where applications go. */
+  careers: {
+    // TODO: confirm which WhatsApp number should receive job applications (main branch for now)
+    whatsapp: '201010162020',
+    email: 'markzshark381@gmail.com',
+    roles: [
+      { ar: 'مصمم جرافيك', en: 'Graphic designer' },
+      { ar: 'فني طباعة (بانرات وفينيل وبرنت كات)', en: 'Print technician (banners, vinyl, print & cut)' },
+      { ar: 'كتابة على الكمبيوتر وتنسيق كتب', en: 'Typist and book formatter' },
+      { ar: 'مترجم', en: 'Translator' },
+      { ar: 'خدمة عملاء / كاشير', en: 'Customer service / cashier' },
+      { ar: 'مندوب توصيل', en: 'Delivery rider' },
+      { ar: 'وظيفة أخرى', en: 'Something else' },
+    ] as T[],
+  },
+
+  /** "Partner with us" form: print shops and companies that want to work with the owner. */
+  partnerships: {
+    // TODO: owner's WhatsApp number (Seif will send it). Main branch receives requests until then.
+    whatsapp: '201010162020',
+    email: 'markzshark381@gmail.com',
+    types: [
+      { ar: 'تنفيذ أعمال طباعة لصالحكم (بانرات، فينيل، برنت كات)', en: 'We print for you (banners, vinyl, print & cut)' },
+      { ar: 'طباعة بالجملة وكميات كبيرة', en: 'Bulk and large-quantity printing' },
+      { ar: 'كتابة وتنسيق وترجمة لعملائكم', en: 'Typing, formatting and translation for your clients' },
+      { ar: 'توريد خامات أو أجهزة', en: 'Supplying materials or machines' },
+      { ar: 'تعاون آخر', en: 'Another kind of partnership' },
+    ] as T[],
+  },
+
   hero: {
     title: { ar: 'اطبع أي شيء، ونوصله إلى باب بيتك.', en: 'Print anything. We bring it to your door.' } as T,
     lead: {

@@ -15,6 +15,12 @@ const links = [
   { label: ui.nav.gallery[lang], to: href('/gallery', lang) },
   { label: ui.nav.branches[lang], to: href('/branches', lang) },
 ];
+// Phone menu has room for more than the desktop bar.
+const mobileLinks = [
+  ...links,
+  { label: ui.join.navCareers[lang], to: href('/careers', lang) },
+  { label: ui.join.navPartners[lang], to: href('/partners', lang) },
+];
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const home = href('/', lang);
@@ -77,7 +83,7 @@ const otherLang: Lang = lang === 'ar' ? 'en' : 'ar';
   <nav id="mobile-nav" class="hidden border-t border-heading/10 bg-white lg:hidden" aria-label={ui.nav.menu[lang]}>
     <ul class="wrap py-2">
       {
-        links.map((l) => (
+        mobileLinks.map((l) => (
           <li>
             <a
               href={l.to}

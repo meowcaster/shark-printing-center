@@ -7,6 +7,7 @@ import OrderSteps from '~/components/site/OrderSteps.astro';
 import BranchCards from '~/components/site/BranchCards.astro';
 import GalleryGrid from '~/components/site/GalleryGrid.astro';
 import FaqList from '~/components/site/FaqList.astro';
+import JoinSection from '~/components/site/JoinSection.astro';
 import ClosingCta from '~/components/site/ClosingCta.astro';
 
 import { business } from '~/data/business';
@@ -26,6 +27,7 @@ const schema = [organizationSchema(lang), ...business.branches.map((b) => branch
   <OrderSteps lang={lang} />
   <BranchCards lang={lang} />
   <GalleryGrid lang={lang} limit={6} showMore />
+  <JoinSection lang={lang} />
   <FaqList lang={lang} />
   <ClosingCta lang={lang} />
 </Layout>

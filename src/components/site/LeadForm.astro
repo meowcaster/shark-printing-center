@@ -1,0 +1,175 @@
+---
+/**
+ * A form that turns its answers into a tidy message and sends it through the
+ * visitor's own WhatsApp or email app. No server and no third-party form
+ * service: the business receives it like any other chat or email, so it can
+ * be labelled and tracked there (WhatsApp Business labels / Gmail labels).
+ */
+import { Icon } from 'astro-icon/components';
+import { ui, type Lang } from '~/i18n/ui';
+
+export interface Field {
+  name: string;
+  label: string;
+  type: 'text' | 'tel' | 'number' | 'select' | 'textarea';
+  required?: boolean;
+  options?: string[];
+  autocomplete?: string;
+  /** Span both columns on wide screens. */
+  full?: boolean;
+}
+
+export interface Props {
+  lang: Lang;
+  id: string;
+  fields: Field[];
+  /** WhatsApp number in international format without "+". */
+  whatsapp: string;
+  email: string;
+  /** First line of the message / email subject. */
+  subject: string;
+  hint?: string;
+}
+
+const { lang, id, fields, whatsapp, email, subject, hint } = Astro.props;
+const control =
+  'mt-2 block w-full rounded-xl border-2 border-heading/15 bg-white px-4 text-base text-heading transition-colors focus:border-primary focus:outline-none aria-[invalid=true]:border-red-600';
+const labels = {
+  required: ui.form.required[lang],
+  badPhone: ui.form.badPhone[lang],
+  sentWhatsapp: ui.form.sentWhatsapp[lang],
+  sentEmail: ui.form.sentEmail[lang],
+};
+---
+
+<form
+  data-lead-form
+  data-whatsapp={whatsapp}
+  data-email={email}
+  data-subject={subject}
+  data-labels={JSON.stringify(labels)}
+  novalidate
+  class="grid gap-5 sm:grid-cols-2"
+>
+  {
+    fields.map((f) => {
+      const fid = `${id}-${f.name}`;
+      return (
+        <div class:list={[(f.full || f.type === 'textarea') && 'sm:col-span-2']} data-field>
+          <label for={fid} class="block font-semibold text-heading">
+            {f.label}
+            {f.required ? (
+              <span class="text-ink-m" aria-hidden="true">
+                {' '}
+                *
+              </span>
+            ) : (
+              <span class="text-sm font-normal text-muted"> {ui.form.optional[lang]}</span>
+            )}
+          </label>
+          {f.type === 'select' ? (
+            <select id={fid} name={f.name} required={f.required} data-label={f.label} class:list={[control, 'min-h-12']}>
+              <option value="">{ui.form.choose[lang]}</option>
+              {f.options?.map((o) => (
+                <option value={o}>{o}</option>
+              ))}
+            </select>
+          ) : f.type === 'textarea' ? (
+            <textarea id={fid} name={f.name} rows={4} required={f.required} data-label={f.label} class:list={[control, 'py-3']} />
+          ) : (
+            <input
+              id={fid}
+              name={f.name}
+              type={f.type}
+              required={f.required}
+              autocomplete={f.autocomplete}
+              inputmode={f.type === 'tel' ? 'tel' : f.type === 'number' ? 'numeric' : undefined}
+              dir={f.type === 'tel' || f.type === 'number' ? 'ltr' : undefined}
+              data-label={f.label}
+              class:list={[control, 'min-h-12', (f.type === 'tel' || f.type === 'number') && 'text-start']}
+            />
+          )}
+          <p id={`${fid}-error`} data-error hidden class="mt-1.5 text-sm font-medium text-red-700" />
+        </div>
+      );
+    })
+  }
+
+  <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:flex-wrap">
+    <button type="submit" value="whatsapp" class="btn-wa min-h-14 px-7 text-lg">
+      <Icon name="tabler:brand-whatsapp" class="size-6" aria-hidden="true" />
+      {ui.form.sendWhatsapp[lang]}
+    </button>
+    <button type="submit" value="email" class="btn-ghost min-h-14 px-6">
+      <Icon name="tabler:mail" class="size-5" aria-hidden="true" />
+      {ui.form.sendEmail[lang]}
+    </button>
+  </div>
+  {hint && <p class="text-sm text-muted sm:col-span-2">{hint}</p>}
+  <p data-status role="status" aria-live="polite" hidden class="rounded-xl bg-green-50 px-4 py-3 font-medium text-green-800 sm:col-span-2">
+  </p>
+</form>
+
+<script>
+  const PHONE = /^\+?[\d\s-]{8,20}$/;
+
+  document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
+    const labels = JSON.parse(form.dataset.labels || '{}') as Record<string, string>;
+    const controls = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')];
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+
+    const setError = (el: HTMLElement, message: string) => {
+      const err = form.querySelector<HTMLElement>(`#${el.id}-error`);
+      if (!err) return;
+      err.textContent = message;
+      err.hidden = !message;
+      if (message) {
+        el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', err.id);
+      } else {
+        el.removeAttribute('aria-invalid');
+        el.removeAttribute('aria-describedby');
+      }
+    };
+
+    const check = (el: (typeof controls)[number]) => {
+      const value = el.value.trim();
+      if (el.required && !value) return labels.required;
+      if (el.type === 'tel' && value && !(PHONE.test(value) && value.replace(/\D/g, '').length >= 8)) return labels.badPhone;
+      return '';
+    };
+
+    controls.forEach((el) => el.addEventListener('input', () => el.hasAttribute('aria-invalid') && setError(el, check(el))));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const via = ((e as SubmitEvent).submitter as HTMLButtonElement | null)?.value || 'whatsapp';
+
+      let firstBad: HTMLElement | null = null;
+      controls.forEach((el) => {
+        const message = check(el);
+        setError(el, message);
+        if (message && !firstBad) firstBad = el;
+      });
+      if (firstBad) {
+        (firstBad as HTMLElement).focus();
+        status.hidden = true;
+        return;
+      }
+
+      const subject = form.dataset.subject || '';
+      const lines = controls.filter((el) => el.value.trim()).map((el) => `${el.dataset.label}: ${el.value.trim()}`);
+
+      if (via === 'email') {
+        const body = [subject, '', ...lines].join('\n');
+        window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        status.textContent = labels.sentEmail;
+      } else {
+        const text = [`*${subject}*`, '', ...lines].join('\n');
+        window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        status.textContent = labels.sentWhatsapp;
+      }
+      status.hidden = false;
+    });
+  });
+</script>

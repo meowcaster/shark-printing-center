@@ -1,25 +1,36 @@
-# Shark Printing Center: what to ask before launch
+# Shark Printing Center: tracking list
 
-Everything here is a guess or placeholder on the site right now.
-Answers go into `src/data/business.ts` (Claude can do it, just send the answers).
+What's waiting, what's done. Answers go into `src/data/business.ts` (just send them to Claude).
+Live preview: https://shark-printing-center.vercel.app
 
-## Must have
-- [ ] **Logo file**: save the original logo as `src/assets/images/logo.png` (a PNG with a clear or white background)
-- [x] **Opening hours**: Sat–Thu 9am–1am, Friday 10am–midnight (all branches)
+## Waiting on Seif / the owner
+- [ ] **Owner's WhatsApp number** for the "تعاون معنا" (partner) form. Until then, requests go to the Shaarawy branch (01010162020)
+- [ ] **Job applications**: which WhatsApp number should receive them? (Shaarawy branch for now)
+- [ ] **Job list** on "اعمل معنا": designer, print technician, typist/book formatter, translator, customer service, delivery. Add or remove?
+- [ ] **Logo file**: the original, saved as `src/assets/images/logo.png`
+- [ ] **Fayrouz branch**: 01557389929 (poster) vs 01031933455 (WhatsApp card). Which takes calls, which takes WhatsApp?
+- [ ] Are **01010162020** (Shaarawy) and **01125325308** (Mohamed Ali) both on WhatsApp?
 - [ ] **Translation**: which languages? (e.g. Arabic ↔ English)
 - [ ] **Taxes**: the site lists "الضرائب العامة" then "الضرائب العقارية". Correct?
-- [ ] **Books for Arab countries**: is it all done online (file sent on WhatsApp/email, returned digitally)? The FAQ says so.
-- [ ] **Fayrouz branch**: 01557389929 (poster) vs 01031933455 (WhatsApp card). Which one takes calls and which one takes WhatsApp?
-- [ ] Are **01010162020** (Shaarawy) and **01125325308** (Mohamed Ali) both on WhatsApp?
+- [ ] **Books for Arab countries**: all done online (file sent on WhatsApp/email, returned digitally)? The FAQ says so
 - [ ] **Delivery**: which areas, and roughly how much?
 
 ## Nice to have
-- [ ] **Prices** for the price list: B&W page, color page, binding, 100 business cards, 1,000 flyers, flex banner / vinyl / print & cut per m², official letter, CV, book typing per page, translation per page
-- [ ] **Services**: check the lists on /services and say what to add or remove
+- [ ] **Prices**: B&W page, color page, binding, 100 business cards, 1,000 flyers, flex banner / vinyl / print & cut per m², official letter, CV, book typing per page, translation per page
 - [ ] **Payment**: cash only, or also Vodafone Cash / InstaPay?
-- [ ] **Photos** (6–12): the front of each branch, the machines, finished work (cards, banners, wedding cards, binding). Put them in `src/assets/images/gallery/`
+- [ ] **Photos** (6–12): front of each branch, machines, finished work (cards, banners, vinyl, wedding cards, binding). Put them in `src/assets/images/gallery/`
 - [ ] **Domain name** to buy, e.g. `sharkprint.com` or `markzshark.com`
 
 ## After launch
 - [ ] Google Business Profile for **each** of the 3 branches (this is what puts them on Google Maps)
 - [ ] Link the Facebook page to the website
+- [ ] Move hosting off Vercel's free plan (personal use only) to Cloudflare Pages or GitHub Pages on the domain
+
+## Done
+- [x] Arabic + English site, 3 real branches with phones and map pins
+- [x] Opening hours: Sat–Thu 9am–1am, Friday 10am–midnight
+- [x] WhatsApp / Call / Map buttons suggest the nearest open branch
+- [x] Map with a marker for each branch, GPS coordinates on branch pages
+- [x] Services added: banners, flex, vinyl, print & cut, book typing and formatting, translation, general and property taxes, commercial register, work record
+- [x] "اعمل معنا" and "تعاون معنا" forms (send by WhatsApp or email)
+- [x] GitHub repo + live preview on Vercel

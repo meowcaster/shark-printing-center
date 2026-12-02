@@ -14,9 +14,6 @@ export const directionsLink = (branch: Branch) =>
     ? `https://www.google.com/maps/dir/?api=1&destination=${branch.geo.lat},${branch.geo.lng}`
     : branch.mapUrl;
 
-export const mapEmbed = (branch: Branch) =>
-  branch.geo ? `https://maps.google.com/maps?q=${branch.geo.lat},${branch.geo.lng}&z=16&output=embed` : '';
-
 /** "01010162020" -> "0101 016 2020" for display. */
 export const prettyPhone = (phone: string, lang: Lang) =>
   num(phone.replace(/^(\d{4})(\d{3})(\d{4})$/, '$1 $2 $3'), lang);

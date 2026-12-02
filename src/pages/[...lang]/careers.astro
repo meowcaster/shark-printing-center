@@ -1,0 +1,61 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/Layout.astro';
+import PageHeader from '~/components/site/PageHeader.astro';
+import LeadForm, { type Field } from '~/components/site/LeadForm.astro';
+
+import { business } from '~/data/business';
+import { langPaths, toLang, ui } from '~/i18n/ui';
+
+export const getStaticPaths = langPaths;
+
+const lang = toLang(Astro.params.lang);
+const { careers } = business;
+const roles = careers.roles.map((r) => r[lang]);
+
+const fields: Field[] = [
+  { name: 'name', label: ui.form.name[lang], type: 'text', required: true, autocomplete: 'name' },
+  { name: 'phone', label: ui.form.phone[lang], type: 'tel', required: true, autocomplete: 'tel' },
+  { name: 'role', label: ui.form.role[lang], type: 'select', required: true, options: roles },
+  {
+    name: 'branch',
+    label: ui.form.branch[lang],
+    type: 'select',
+    options: [ui.form.anyBranch[lang], ...business.branches.map((b) => b.name[lang])],
+  },
+  { name: 'age', label: ui.form.age[lang], type: 'number' },
+  { name: 'experience', label: ui.form.experience[lang], type: 'textarea', required: true },
+];
+---
+
+<Layout lang={lang} title={ui.join.careersTitle[lang]} description={ui.join.careersLead[lang]}>
+  <PageHeader title={ui.join.careersTitle[lang]} lead={ui.join.careersLead[lang]} />
+
+  <div class="wrap grid gap-12 py-14 md:py-20 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+    <section>
+      <h2 class="text-2xl font-bold">{ui.join.rolesTitle[lang]}</h2>
+      <ul class="mt-5 space-y-3">
+        {
+          roles.slice(0, -1).map((r) => (
+            <li class="flex items-start gap-3">
+              <Icon name="tabler:circle-check" class="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
+              <span>{r}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="rounded-3xl border border-heading/10 bg-white p-6 shadow-[0_12px_40px_-20px_rgb(13_23_38/0.25)] md:p-8">
+      <LeadForm
+        lang={lang}
+        id="careers"
+        fields={fields}
+        whatsapp={careers.whatsapp}
+        email={careers.email}
+        subject={ui.form.careersSubject[lang]}
+        hint={ui.form.cvHint[lang]}
+      />
+    </section>
+  </div>
+</Layout>

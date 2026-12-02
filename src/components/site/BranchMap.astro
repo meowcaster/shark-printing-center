@@ -1,0 +1,228 @@
+---
+/**
+ * Map of all branches (OpenStreetMap via Leaflet, no API key). Each branch has
+ * its own marker, coloured with one of the logo's inks. The map library only
+ * loads when the map scrolls into view, so it costs nothing above the fold.
+ */
+import { business } from '~/data/business';
+import { href, ui, type Lang } from '~/i18n/ui';
+import { directionsLink, waLink } from '~/utils/biz';
+
+export interface Props {
+  lang: Lang;
+  /** Branch slug to centre on (branch pages). Omit to show all branches. */
+  focus?: string;
+  class?: string;
+}
+const { lang, focus, class: className = '' } = Astro.props;
+
+const inks = ['var(--ink-c)', 'var(--ink-m)', 'var(--ink-y)'];
+const branches = business.branches
+  .filter((b) => b.geo)
+  .map((b, i) => ({
+    slug: b.slug,
+    name: b.name[lang],
+    area: b.area[lang],
+    address: b.address[lang],
+    lat: b.geo!.lat,
+    lng: b.geo!.lng,
+    color: inks[i % inks.length],
+    whatsapp: b.whatsapp ? waLink(b.whatsapp, ui.picker.defaultText[lang]) : '',
+    directions: directionsLink(b),
+    page: href(`/branches/${b.slug}`, lang),
+  }));
+
+const labels = {
+  directions: ui.cta.directions[lang],
+  whatsapp: ui.cta.whatsappShort[lang],
+  page: ui.cta.branchPage[lang],
+  you: ui.map.youAreHere[lang],
+};
+---
+
+<div class:list={['overflow-hidden rounded-3xl border border-heading/10 bg-surface', className]}>
+  <div
+    data-branch-map
+    data-branches={JSON.stringify(branches)}
+    data-focus={focus}
+    data-labels={JSON.stringify(labels)}
+    data-dir={lang === 'ar' ? 'rtl' : 'ltr'}
+    role="region"
+    aria-label={ui.map.label[lang]}
+    dir="ltr"
+    class="relative z-0 h-80 w-full md:h-[26rem]"
+  >
+  </div>
+  <ul class="flex flex-wrap gap-x-5 gap-y-2 border-t border-heading/10 bg-white px-4 py-3 text-sm">
+    {
+      branches.map((b) => (
+        <li>
+          <button
+            type="button"
+            data-map-focus={b.slug}
+            class="inline-flex min-h-10 items-center gap-2 rounded-lg font-medium text-heading hover:text-primary"
+          >
+            <span class="size-3 rounded-full ring-1 ring-heading/20" style={`background:${b.color}`} aria-hidden="true" />
+            {b.name}
+            <span class="sr-only">: {ui.map.showOnMap[lang]}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style is:global>
+  /* Ink-drop marker: a rounded square with one sharp corner, turned so the corner points down. */
+  .ink-pin {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  }
+  .ink-pin::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .ink-pin.is-focus {
+    width: 38px;
+    height: 38px;
+  }
+  .you-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #1a73e8;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 6px rgb(26 115 232 / 0.2);
+  }
+  .leaflet-container {
+    font-family: var(--font-brand), sans-serif;
+  }
+  .leaflet-popup-content {
+    margin: 12px 14px;
+    min-width: 200px;
+  }
+  .branch-pop a.pop-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>
+
+<script>
+  import type { Map as LeafletMap, Marker } from 'leaflet';
+  import { cachedCoords } from '~/scripts/branches';
+
+  type B = {
+    slug: string;
+    name: string;
+    area: string;
+    address: string;
+    lat: number;
+    lng: number;
+    color: string;
+    whatsapp: string;
+    directions: string;
+    page: string;
+  };
+
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  async function init(el: HTMLElement) {
+    const [{ default: L }] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
+    const branches = JSON.parse(el.dataset.branches || '[]') as B[];
+    const labels = JSON.parse(el.dataset.labels || '{}') as Record<string, string>;
+    const dir = el.dataset.dir || 'rtl';
+    const focus = el.dataset.focus;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+
+    const map: LeafletMap = L.map(el, {
+      scrollWheelZoom: false,
+      // On phones one finger scrolls the page; pinch still zooms the map.
+      dragging: !touch,
+      zoomControl: true,
+    });
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+
+    const markers = new Map<string, Marker>();
+    for (const b of branches) {
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="ink-pin${b.slug === focus ? ' is-focus' : ''}" style="background:${b.color}"></div>`,
+        iconSize: b.slug === focus ? [38, 38] : [30, 30],
+        iconAnchor: b.slug === focus ? [19, 46] : [15, 37],
+        popupAnchor: [0, -38],
+      });
+      const popup = `
+        <div class="branch-pop" dir="${dir}" style="text-align:start">
+          <strong style="font-size:1rem">${esc(b.name)}</strong>
+          <div style="color:#4f5b6b;margin:2px 0 10px">${esc(b.address)}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            ${b.whatsapp ? `<a class="pop-btn" style="background:var(--wa);color:var(--wa-ink)" href="${b.whatsapp}" target="_blank" rel="noopener">${esc(labels.whatsapp)}</a>` : ''}
+            <a class="pop-btn" style="background:#f1f5f8;color:#0d1726" href="${b.directions}" target="_blank" rel="noopener">${esc(labels.directions)}</a>
+            ${b.slug === focus ? '' : `<a class="pop-btn" style="color:var(--aw-color-primary)" href="${b.page}">${esc(labels.page)}</a>`}
+          </div>
+        </div>`;
+      const m = L.marker([b.lat, b.lng], { icon, title: b.name, alt: b.name }).addTo(map).bindPopup(popup);
+      markers.set(b.slug, m);
+    }
+
+    const all = L.latLngBounds(branches.map((b) => [b.lat, b.lng] as [number, number]));
+    const target = branches.find((b) => b.slug === focus);
+    if (target) map.setView([target.lat, target.lng], 16);
+    else map.fitBounds(all, { padding: [40, 40] });
+
+    // If the visitor already shared their location in the branch picker, show it too.
+    const here = cachedCoords();
+    if (here) {
+      L.marker([here.lat, here.lng], {
+        icon: L.divIcon({ className: '', html: '<div class="you-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }),
+        title: labels.you,
+        keyboard: false,
+      })
+        .addTo(map)
+        .bindTooltip(labels.you);
+      if (!target) map.fitBounds(all.extend([here.lat, here.lng]), { padding: [40, 40], maxZoom: 15 });
+    }
+
+    // Legend buttons fly to their branch and open its popup.
+    el.parentElement?.querySelectorAll<HTMLButtonElement>('[data-map-focus]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = markers.get(btn.dataset.mapFocus || '');
+        if (!m) return;
+        map.setView(m.getLatLng(), 16);
+        m.openPopup();
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-branch-map]').forEach((el) => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          init(el);
+        }
+      },
+      { rootMargin: '200px' }
+    );
+    io.observe(el);
+  });
+</script>

@@ -59,6 +59,8 @@ export interface Service {
   /** Pre-filled WhatsApp message when ordering this service. */
   whatsappText: T;
   groups: ServiceGroup[];
+  /** Not a branch job: requests go straight to this contact instead of the branch picker. */
+  contact?: { phone: string; whatsapp: string };
 }
 
 export interface PriceItem {
@@ -91,6 +93,9 @@ const defaultHours: OpeningHours[] = [
   { days: weekdaysAndSat, open: '09:00', close: '01:00' },
   { days: friday, open: '10:00', close: '00:00' },
 ];
+
+/** Main contact for jobs, partnerships and website requests. */
+const mainContact = { phone: '01099399929', whatsapp: '201099399929' };
 
 const pin = (lat: number, lng: number) => `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
 
@@ -131,8 +136,7 @@ export const business = {
   /** "Work with us" form: where applications go. */
   careers: {
     // Main contact for jobs (confirmed 2026-12-02)
-    phone: '01099399929',
-    whatsapp: '201099399929',
+    ...mainContact,
     email: 'markzshark381@gmail.com',
     roles: [
       { ar: 'مصمم جرافيك', en: 'Graphic designer' },
@@ -148,8 +152,7 @@ export const business = {
   /** "Partner with us" form: print shops and companies that want to work with the owner. */
   partnerships: {
     // Main contact for partnerships (confirmed 2026-12-02)
-    phone: '01099399929',
-    whatsapp: '201099399929',
+    ...mainContact,
     email: 'markzshark381@gmail.com',
     types: [
       { ar: 'تنفيذ أعمال طباعة لصالحكم (بانرات، فينيل، برنت كات)', en: 'We print for you (banners, vinyl, print & cut)' },
@@ -419,6 +422,60 @@ export const business = {
         },
       ],
     },
+    {
+      slug: 'websites',
+      icon: 'tabler:world',
+      title: { ar: 'تصميم المواقع الإلكترونية', en: 'Websites for businesses' },
+      summary: {
+        ar: 'نعمل لمحلك أو شركتك موقع احترافي زي ده: بالعربي والإنجليزي، يظهر على جوجل، وفيه أزرار واتساب وخريطة لفروعك.',
+        en: 'We build a professional website for your shop or company, like this one: Arabic and English, found on Google, with WhatsApp buttons and a map of your branches.',
+      },
+      whatsappText: { ar: 'السلام عليكم، أريد عمل موقع إلكتروني لـ: ', en: 'Hello, I would like a website for: ' },
+      contact: mainContact,
+      groups: [
+        {
+          icon: 'tabler:world',
+          title: { ar: 'ماذا تحصل عليه', en: 'What you get' },
+          items: [
+            {
+              icon: 'tabler:device-laptop',
+              title: { ar: 'موقع احترافي بالعربي والإنجليزي', en: 'A professional Arabic and English website' },
+              detail: { ar: 'يفتح بسرعة على الموبايل والكمبيوتر', en: 'Fast on phones and computers' },
+              featured: true,
+            },
+            {
+              icon: 'tabler:brand-whatsapp',
+              title: { ar: 'أزرار واتساب واتصال', en: 'WhatsApp and call buttons' },
+              detail: { ar: 'العميل يكلمك بضغطة واحدة', en: 'Customers reach you in one tap' },
+              featured: true,
+            },
+            {
+              icon: 'tabler:map-pin',
+              title: { ar: 'خريطة لفروعك', en: 'A map of your branches' },
+              detail: { ar: 'بموقع كل فرع ومواعيده', en: 'With each branch location and hours' },
+              featured: true,
+            },
+            {
+              icon: 'tabler:brand-google',
+              title: { ar: 'الظهور على جوجل وخرائط جوجل', en: 'Showing up on Google and Google Maps' },
+              detail: { ar: 'نجهّز لك صفحة نشاطك على جوجل', en: 'We set up your Google business profile' },
+              featured: true,
+            },
+            {
+              icon: 'tabler:chart-bar',
+              title: { ar: 'إحصائيات الزوار', en: 'Visitor statistics' },
+              detail: { ar: 'تعرف كام واحد دخل وكام واحد كلمك', en: 'See how many people visited and contacted you' },
+              featured: true,
+            },
+            {
+              icon: 'tabler:file-description',
+              title: { ar: 'استمارات توظيف وطلبات', en: 'Job and request forms' },
+              detail: { ar: 'توصلك على واتساب أو الإيميل', en: 'Delivered to your WhatsApp or email' },
+            },
+          ],
+        },
+      ],
+    },
   ] as Service[],
 
   // TODO: real prices (null = "Ask for the price")
@@ -448,6 +505,17 @@ export const business = {
         { item: { ar: 'سيرة ذاتية (CV)', en: 'CV' }, unit: { ar: 'للسيرة', en: 'each' }, price: null, from: true },
         { item: { ar: 'كتابة كتاب على الكمبيوتر', en: 'Book typing' }, unit: { ar: 'للصفحة', en: 'per page' }, price: null, from: true },
         { item: { ar: 'ترجمة', en: 'Translation' }, unit: { ar: 'للصفحة', en: 'per page' }, price: null, from: true },
+      ],
+    },
+    {
+      title: { ar: 'المواقع الإلكترونية', en: 'Websites' },
+      items: [
+        {
+          item: { ar: 'موقع لمحل أو شركة', en: 'Website for a shop or company' },
+          unit: { ar: 'للموقع', en: 'per site' },
+          price: null,
+          from: true,
+        },
       ],
     },
   ] as PriceCategory[],
@@ -483,6 +551,13 @@ export const business = {
       a: {
         ar: 'كاش في الفرع أو عند الاستلام، أو تحويل على إنستاباي أو فودافون كاش. اطلب بيانات التحويل على واتساب.',
         en: 'Cash at the branch or on delivery, or a transfer by InstaPay or Vodafone Cash. Ask for the transfer details on WhatsApp.',
+      },
+    },
+    {
+      q: { ar: 'هل تعملون مواقع إلكترونية للمحلات والشركات؟', en: 'Do you build websites for shops and companies?' },
+      a: {
+        ar: 'نعم. نعمل موقع زي الموقع ده بالظبط لأي محل أو شركة: بالعربي والإنجليزي، مع واتساب وخريطة وإحصائيات الزوار. كلمنا على واتساب ونبعتلك التفاصيل.',
+        en: 'Yes. We build a site just like this one for any shop or company: Arabic and English, with WhatsApp, a map and visitor statistics. Message us on WhatsApp for details.',
       },
     },
     {

@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import { business } from '~/data/business';
 import { href, ui, type Lang } from '~/i18n/ui';
+import { waLink } from '~/utils/biz';
 
 export interface Props {
   lang: Lang;
@@ -12,17 +13,13 @@ export interface Props {
 }
 const { lang, heading = true, limit = 5 } = Astro.props;
 
-// Each service is tied to one process ink, like the logo.
-const inks = [
-  'bg-ink-c text-white',
-  'bg-ink-m text-white',
-  'bg-ink-y text-ink-k',
-];
+// Each service is tied to one process ink, like the logo: C, M, Y, K.
+const inks = ['bg-ink-c text-white', 'bg-ink-m text-white', 'bg-ink-y text-ink-k', 'bg-ink-k text-white'];
 ---
 
 <section id="services" class="wrap py-16 md:py-24">
   {heading && <h2 class="text-3xl font-bold md:text-4xl">{ui.sections.services[lang]}</h2>}
-  <div class:list={['grid gap-12 lg:grid-cols-3 lg:gap-0', heading && 'mt-10 md:mt-12']}>
+  <div class:list={['grid gap-y-14 md:grid-cols-2 md:gap-x-16', heading && 'mt-10 md:mt-12']}>
     {
       business.services.map((s, i) => {
         // Featured items first (the ones the owner wants seen), then the rest.
@@ -30,7 +27,7 @@ const inks = [
         const highlights =
           limit >= all.length ? all : [...all.filter((i) => i.featured), ...all.filter((i) => !i.featured)].slice(0, limit);
         return (
-          <article class="flex flex-col border-heading/10 lg:border-s lg:px-9 lg:first:border-s-0 lg:first:ps-0 lg:last:pe-0">
+          <article class="flex flex-col border-t border-heading/10 pt-8">
             <span class:list={['inline-flex size-14 items-center justify-center rounded-2xl', inks[i % inks.length]]}>
               <Icon name={s.icon} class="size-7" aria-hidden="true" />
             </span>
@@ -56,10 +53,15 @@ const inks = [
                 {ui.cta.seeDetails[lang]}
                 <span class="sr-only">: {s.title[lang]}</span>
               </a>
+              {/* Branch jobs open the branch picker; services with their own contact (websites) go straight there. */}
               <a
-                href={href('/branches', lang)}
-                data-picker="whatsapp"
-                data-text={s.whatsappText[lang]}
+                href={s.contact ? waLink(s.contact.whatsapp, s.whatsappText[lang]) : href('/branches', lang)}
+                data-picker={s.contact ? undefined : 'whatsapp'}
+                data-text={s.contact ? undefined : s.whatsappText[lang]}
+                data-track={s.contact ? 'whatsapp' : undefined}
+                data-branch={s.contact ? s.slug : undefined}
+                target={s.contact ? '_blank' : undefined}
+                rel={s.contact ? 'noopener' : undefined}
                 class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-heading hover:text-primary"
               >
                 <Icon name="tabler:brand-whatsapp" class="size-5 text-[#1a9e4b]" aria-hidden="true" />

@@ -24,9 +24,9 @@ const big = size === 'lg';
     />
   ) : (
     <span class="inline-flex items-center gap-2.5">
-      <InkMark class={big ? 'size-12' : 'size-10'} />
+      <InkMark class={big ? 'size-12' : 'size-9 min-[360px]:size-10'} />
       <span class="flex flex-col leading-none" dir="ltr" lang="en" aria-hidden="true">
-        <span class:list={['font-semibold text-brand', big ? 'text-3xl' : 'text-2xl']} style="letter-spacing:.02em">
+        <span class:list={['font-semibold text-brand', big ? 'text-3xl' : 'text-xl min-[360px]:text-2xl']} style="letter-spacing:.02em">
           SHARK
         </span>
         <span class:list={['text-heading', big ? 'mt-1.5 text-sm' : 'mt-1 text-[0.7rem]']} style="letter-spacing:.14em">

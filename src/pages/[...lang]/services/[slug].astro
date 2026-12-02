@@ -7,6 +7,7 @@ import ClosingCta from '~/components/site/ClosingCta.astro';
 
 import { business, type Service } from '~/data/business';
 import { href, toLang, ui } from '~/i18n/ui';
+import { telLink, waLink } from '~/utils/biz';
 
 export function getStaticPaths() {
   return business.services.flatMap((service) => [
@@ -19,20 +20,26 @@ const lang = toLang(Astro.params.lang);
 const { service } = Astro.props as { service: Service };
 const others = business.services.filter((s) => s.slug !== service.slug);
 const grouped = service.groups.length > 1;
+
+// Branch jobs open the nearest-branch picker; services with their own contact
+// (websites) go straight to that number.
+const direct = service.contact;
+const waAttrs = (text: string) =>
+  direct
+    ? { href: waLink(direct.whatsapp, text), target: '_blank', rel: 'noopener', 'data-track': 'whatsapp', 'data-branch': service.slug }
+    : { href: href('/branches', lang), 'data-picker': 'whatsapp', 'data-text': text };
+const callAttrs = direct
+  ? { href: telLink(direct.phone), 'data-track': 'call', 'data-branch': service.slug }
+  : { href: href('/branches', lang), 'data-picker': 'call' };
 ---
 
 <Layout lang={lang} title={service.title[lang]} description={service.summary[lang]}>
   <PageHeader title={service.title[lang]} lead={service.summary[lang]}>
-    <a
-      href={href('/branches', lang)}
-      data-picker="whatsapp"
-      data-text={service.whatsappText[lang]}
-      class="btn-wa min-h-14 px-4 text-lg sm:px-7"
-    >
+    <a {...waAttrs(service.whatsappText[lang])} class="btn-wa min-h-14 px-4 text-lg sm:px-7">
       <Icon name="tabler:brand-whatsapp" class="size-6" aria-hidden="true" />
       {ui.cta.orderService[lang]}
     </a>
-    <a href={href('/branches', lang)} data-picker="call" class="btn-ghost min-h-14 px-4 text-lg sm:px-6">
+    <a {...callAttrs} class="btn-ghost min-h-14 px-4 text-lg sm:px-6">
       <Icon name="tabler:phone" class="size-5" aria-hidden="true" />
       {ui.cta.call[lang]}
     </a>
@@ -53,9 +60,7 @@ const grouped = service.groups.length > 1;
               <li class="border-b border-heading/10">
                 {/* Each item opens WhatsApp with that service already written in the message. */}
                 <a
-                  href={href('/branches', lang)}
-                  data-picker="whatsapp"
-                  data-text={`${service.whatsappText[lang]}${item.title[lang]}`}
+                  {...waAttrs(`${service.whatsappText[lang]}${item.title[lang]}`)}
                   class="group flex min-h-16 items-start gap-3 py-4 transition-colors hover:text-primary"
                 >
                   <Icon name={item.icon} class="mt-0.5 size-6 shrink-0 text-primary" aria-hidden="true" />
@@ -76,7 +81,7 @@ const grouped = service.groups.length > 1;
     }
   </div>
 
-  <OrderSteps lang={lang} />
+  {!direct && <OrderSteps lang={lang} />}
 
   <section class="wrap py-14 md:py-20">
     <h2 class="text-2xl font-bold">{ui.cta.allServices[lang]}</h2>
@@ -94,5 +99,5 @@ const grouped = service.groups.length > 1;
     </ul>
   </section>
 
-  <ClosingCta lang={lang} text={service.whatsappText[lang]} />
+  <ClosingCta lang={lang} text={service.whatsappText[lang]} contact={direct} track={service.slug} />
 </Layout>

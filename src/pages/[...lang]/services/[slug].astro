@@ -50,12 +50,24 @@ const grouped = service.groups.length > 1;
           )}
           <ul class:list={['grid gap-x-10 sm:grid-cols-2', grouped && 'mt-5']}>
             {g.items.map((item) => (
-              <li class="flex items-start gap-3 border-b border-heading/10 py-4">
-                <Icon name={item.icon} class="mt-0.5 size-6 shrink-0 text-primary" aria-hidden="true" />
-                <span>
-                  <span class="block text-lg font-semibold text-heading">{item.title[lang]}</span>
-                  {item.detail && <span class="block text-muted">{item.detail[lang]}</span>}
-                </span>
+              <li class="border-b border-heading/10">
+                {/* Each item opens WhatsApp with that service already written in the message. */}
+                <a
+                  href={href('/branches', lang)}
+                  data-picker="whatsapp"
+                  data-text={`${service.whatsappText[lang]}${item.title[lang]}`}
+                  class="group flex min-h-16 items-start gap-3 py-4 transition-colors hover:text-primary"
+                >
+                  <Icon name={item.icon} class="mt-0.5 size-6 shrink-0 text-primary" aria-hidden="true" />
+                  <span class="flex-1">
+                    <span class="block text-lg font-semibold text-heading group-hover:text-primary">{item.title[lang]}</span>
+                    {item.detail && <span class="block text-muted">{item.detail[lang]}</span>}
+                  </span>
+                  <span class="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-[#1a9e4b] transition-colors group-hover:bg-wa group-hover:text-wa-ink">
+                    <Icon name="tabler:brand-whatsapp" class="size-5" aria-hidden="true" />
+                    <span class="sr-only">{ui.cta.orderService[lang]}</span>
+                  </span>
+                </a>
               </li>
             ))}
           </ul>

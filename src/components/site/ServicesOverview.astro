@@ -25,7 +25,10 @@ const inks = [
   <div class:list={['grid gap-12 lg:grid-cols-3 lg:gap-0', heading && 'mt-10 md:mt-12']}>
     {
       business.services.map((s, i) => {
-        const highlights = s.groups.flatMap((g) => g.items).slice(0, limit);
+        // Featured items first (the ones the owner wants seen), then the rest.
+        const all = s.groups.flatMap((g) => g.items);
+        const highlights =
+          limit >= all.length ? all : [...all.filter((i) => i.featured), ...all.filter((i) => !i.featured)].slice(0, limit);
         return (
           <article class="flex flex-col border-heading/10 lg:border-s lg:px-9 lg:first:border-s-0 lg:first:ps-0 lg:last:pe-0">
             <span class:list={['inline-flex size-14 items-center justify-center rounded-2xl', inks[i % inks.length]]}>

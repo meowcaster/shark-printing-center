@@ -38,6 +38,8 @@ export interface ServiceItem {
   icon: string;
   title: T;
   detail?: T;
+  /** Shown in the short list on the home page. */
+  featured?: boolean;
 }
 
 export interface ServiceGroup {
@@ -119,8 +121,8 @@ export const business = {
   hero: {
     title: { ar: 'اطبع أي شيء، ونوصله إلى باب بيتك.', en: 'Print anything. We bring it to your door.' } as T,
     lead: {
-      ar: 'طباعة للطلاب والشركات والمناسبات، وكتابة الطلبات والمستندات، ومساعدة في الخدمات الحكومية. ثلاثة فروع في بورفؤاد.',
-      en: 'Printing for students, businesses and events, help writing letters and documents, and help with government services. Three branches in Port Fouad.',
+      ar: 'طباعة وبانرات وكروت شخصية، كتابة الكتب وتنسيقها والترجمة، ومساعدة في الضرائب والخدمات الحكومية. ثلاثة فروع في بورفؤاد.',
+      en: 'Printing, banners and business cards, book typing, formatting and translation, and help with taxes and government services. Three branches in Port Fouad.',
     } as T,
   },
 
@@ -170,38 +172,66 @@ export const business = {
     },
   ] as Branch[],
 
-  // TODO: confirm each service with the owner
+  // Confirmed with the owner 2026-12-02 (translation languages still to confirm)
   services: [
     {
       slug: 'printing',
       icon: 'tabler:printer',
       title: { ar: 'الطباعة', en: 'Printing' },
       summary: {
-        ar: 'من ورقة واحدة لآلاف النسخ: مستندات، كروت، بنرات، ودعوات.',
-        en: 'From one page to thousands of copies: documents, cards, banners and invitations.',
+        ar: 'من ورقة واحدة لآلاف النسخ: مستندات، كروت شخصية، بانرات فليكس وفينيل، برنت كات، ودعوات.',
+        en: 'From one page to thousands of copies: documents, business cards, flex and vinyl banners, print & cut, and invitations.',
       },
       whatsappText: { ar: 'السلام عليكم، أريد طباعة: ', en: 'Hello, I would like to print: ' },
       groups: [
         {
-          icon: 'tabler:school',
-          title: { ar: 'للطلاب', en: 'For students' },
+          icon: 'tabler:flag',
+          title: { ar: 'بانرات ولافتات', en: 'Banners and signs' },
           items: [
-            { icon: 'tabler:file-text', title: { ar: 'الأبحاث والمذكرات والملازم', en: 'Research papers, notes and handouts' } },
-            { icon: 'tabler:copy', title: { ar: 'تصوير المستندات', en: 'Photocopying' } },
-            { icon: 'tabler:notebook', title: { ar: 'تجليد سلك وحراري', en: 'Spiral and thermal binding' } },
-            { icon: 'tabler:layers-intersect', title: { ar: 'تغليف (سلوفان)', en: 'Lamination' } },
+            {
+              icon: 'tabler:flag',
+              title: { ar: 'بانر فليكس', en: 'Flex banners' },
+              detail: { ar: 'لافتات المحلات والإعلانات بأي مقاس', en: 'Shop signs and ads in any size' },
+              featured: true,
+            },
+            {
+              icon: 'tabler:color-swatch',
+              title: { ar: 'طباعة فينيل', en: 'Vinyl printing' },
+              detail: { ar: 'للواجهات والزجاج والسيارات', en: 'For shop fronts, glass and cars' },
+              featured: true,
+            },
+            {
+              icon: 'tabler:scissors',
+              title: { ar: 'برنت كات', en: 'Print & cut' },
+              detail: { ar: 'طباعة وقص الستيكرات والفينيل على الشكل', en: 'Stickers and vinyl printed and cut to shape' },
+              featured: true,
+            },
+            { icon: 'tabler:artboard', title: { ar: 'رول أب', en: 'Roll-up stands' } },
           ],
         },
         {
           icon: 'tabler:building-store',
           title: { ar: 'للشركات والمحلات', en: 'For businesses and shops' },
           items: [
-            { icon: 'tabler:id', title: { ar: 'كروت شخصية', en: 'Business cards' } },
+            { icon: 'tabler:id', title: { ar: 'كروت شخصية', en: 'Business cards' }, featured: true },
             { icon: 'tabler:file-description', title: { ar: 'فلايرات وبروشورات', en: 'Flyers and brochures' } },
-            { icon: 'tabler:flag', title: { ar: 'بنرات ورول أب', en: 'Banners and roll-ups' } },
             { icon: 'tabler:sticker', title: { ar: 'ستيكرات وليبل', en: 'Stickers and labels' } },
             { icon: 'tabler:tools-kitchen-2', title: { ar: 'منيوهات المطاعم', en: 'Restaurant menus' } },
             { icon: 'tabler:receipt', title: { ar: 'دفاتر فواتير وإيصالات', en: 'Invoice and receipt books' } },
+          ],
+        },
+        {
+          icon: 'tabler:school',
+          title: { ar: 'للطلاب', en: 'For students' },
+          items: [
+            {
+              icon: 'tabler:file-text',
+              title: { ar: 'الأبحاث والمذكرات والملازم', en: 'Research papers, notes and handouts' },
+              featured: true,
+            },
+            { icon: 'tabler:copy', title: { ar: 'تصوير المستندات', en: 'Photocopying' } },
+            { icon: 'tabler:notebook', title: { ar: 'تجليد سلك وحراري', en: 'Spiral and thermal binding' } },
+            { icon: 'tabler:layers-intersect', title: { ar: 'تغليف (سلوفان)', en: 'Lamination' } },
           ],
         },
         {
@@ -219,7 +249,10 @@ export const business = {
           items: [
             { icon: 'tabler:printer', title: { ar: 'طباعة ألوان وأبيض وأسود', en: 'Color and black-and-white printing' } },
             { icon: 'tabler:scan', title: { ar: 'سكانر وتحويل الورق إلى PDF', en: 'Scanning to PDF' } },
-            { icon: 'tabler:device-mobile', title: { ar: 'طباعة من الموبايل أو واتساب', en: 'Print straight from your phone or WhatsApp' } },
+            {
+              icon: 'tabler:device-mobile',
+              title: { ar: 'طباعة من الموبايل أو واتساب', en: 'Print straight from your phone or WhatsApp' },
+            },
           ],
         },
       ],
@@ -227,21 +260,47 @@ export const business = {
     {
       slug: 'writing',
       icon: 'tabler:writing',
-      title: { ar: 'خدمة الكتابة', en: 'Writing service' },
+      title: { ar: 'الكتابة والترجمة', en: 'Writing and translation' },
       summary: {
-        ar: 'نكتب لك الطلب أو الخطاب أو السيرة الذاتية بصياغة سليمة، ونطبعه جاهزًا.',
-        en: 'We write your letter, request or CV in clear, correct language and print it ready to hand in.',
+        ar: 'نكتب الكتب وننسقها لعملاء من مصر والدول العربية، ونترجم مستنداتك، ونكتب لك الطلبات والخطابات والسيرة الذاتية.',
+        en: 'We type and format books for clients in Egypt and across the Arab world, translate your documents, and write letters, requests and CVs.',
       },
-      whatsappText: { ar: 'السلام عليكم، أحتاج مساعدة في كتابة: ', en: 'Hello, I need help writing: ' },
+      whatsappText: { ar: 'السلام عليكم، أحتاج مساعدة في: ', en: 'Hello, I need help with: ' },
       groups: [
         {
-          icon: 'tabler:writing',
-          title: { ar: 'نكتب لك', en: 'We write' },
+          icon: 'tabler:books',
+          title: { ar: 'الكتب والترجمة', en: 'Books and translation' },
           items: [
-            { icon: 'tabler:mail', title: { ar: 'الطلبات والخطابات الرسمية', en: 'Official requests and letters' } },
+            {
+              icon: 'tabler:book',
+              title: { ar: 'كتابة الكتب على الكمبيوتر', en: 'Typing books' },
+              detail: { ar: 'لمؤلفين من مصر والدول العربية', en: 'For authors in Egypt and the Arab world' },
+              featured: true,
+            },
+            {
+              icon: 'tabler:typography',
+              title: { ar: 'تنسيق الكتب', en: 'Book formatting and layout' },
+              detail: { ar: 'جاهزة للطباعة أو للنشر', en: 'Ready to print or publish' },
+              featured: true,
+            },
+            { icon: 'tabler:language', title: { ar: 'الترجمة', en: 'Translation' }, featured: true },
+          ],
+        },
+        {
+          icon: 'tabler:writing',
+          title: { ar: 'نكتب لك', en: 'We write for you' },
+          items: [
+            {
+              icon: 'tabler:mail',
+              title: { ar: 'الطلبات والخطابات الرسمية', en: 'Official requests and letters' },
+              featured: true,
+            },
             { icon: 'tabler:message-report', title: { ar: 'الشكاوى والتظلمات', en: 'Complaints and appeals' } },
-            { icon: 'tabler:user-circle', title: { ar: 'السيرة الذاتية (CV)', en: 'CVs' } },
-            { icon: 'tabler:keyboard', title: { ar: 'كتابة وتنسيق أي مستند على الكمبيوتر', en: 'Typing and formatting any document' } },
+            { icon: 'tabler:user-circle', title: { ar: 'السيرة الذاتية (CV)', en: 'CVs' }, featured: true },
+            {
+              icon: 'tabler:keyboard',
+              title: { ar: 'كتابة وتنسيق أي مستند على الكمبيوتر', en: 'Typing and formatting any document' },
+            },
           ],
         },
       ],
@@ -251,20 +310,55 @@ export const business = {
       icon: 'tabler:building-bank',
       title: { ar: 'خدمات حكومية وإلكترونية', en: 'Government and online services' },
       summary: {
-        ar: 'نساعدك في الضرائب، والتقديم الإلكتروني والتقديم للمدارس، ووثيقة التعارف، ونطبع لك كل الأوراق.',
-        en: 'Help with taxes, online government and school applications, and the Suez Canal acquaintance document, with all papers printed.',
+        ar: 'الضرائب العامة والعقارية، السجل التجاري وكعب العمل، التقديم أونلاين وللمدارس، ووثيقة التعارف، مع طباعة كل الأوراق.',
+        en: 'General and property taxes, commercial register and work record, online and school applications, and the acquaintance document, with every paper printed.',
       },
       whatsappText: { ar: 'السلام عليكم، أحتاج مساعدة في: ', en: 'Hello, I need help with: ' },
       groups: [
         {
-          icon: 'tabler:building-bank',
-          title: { ar: 'نساعدك في', en: 'We help with' },
+          icon: 'tabler:receipt-tax',
+          title: { ar: 'الضرائب', en: 'Taxes' },
           items: [
             {
               icon: 'tabler:receipt-tax',
-              title: { ar: 'الضرائب', en: 'Taxes' },
-              detail: { ar: 'الإقرارات والخدمات الضريبية الإلكترونية', en: 'Online tax returns and tax services' },
+              title: { ar: 'الضرائب العامة', en: 'General taxes' },
+              detail: { ar: 'الإقرارات والخدمات الضريبية الإلكترونية', en: 'Tax returns and online tax services' },
+              featured: true,
             },
+            {
+              icon: 'tabler:home-dollar',
+              title: { ar: 'الضرائب العقارية', en: 'Property tax' },
+              detail: { ar: 'إقرارات ومتابعة الضريبة العقارية', en: 'Property tax returns and follow-up' },
+              featured: true,
+            },
+          ],
+        },
+        {
+          icon: 'tabler:file-certificate',
+          title: { ar: 'استخراج الأوراق', en: 'Getting official papers' },
+          items: [
+            {
+              icon: 'tabler:license',
+              title: { ar: 'استخراج السجل التجاري', en: 'Commercial register extract' },
+              featured: true,
+            },
+            { icon: 'tabler:briefcase', title: { ar: 'استخراج كعب العمل', en: 'Work record (كعب عمل)' }, featured: true },
+            {
+              icon: 'tabler:anchor',
+              title: { ar: 'وثيقة التعارف', en: 'Acquaintance document (وثيقة تعارف)' },
+              detail: { ar: 'لتصاريح هيئة قناة السويس', en: 'For Suez Canal Authority permits' },
+            },
+            {
+              icon: 'tabler:file-certificate',
+              title: { ar: 'الأوراق والنماذج المطلوبة', en: 'Required forms and papers' },
+              detail: { ar: 'طباعة وتصوير وتجهيز الملف كاملًا', en: 'Printed, copied and put together for you' },
+            },
+          ],
+        },
+        {
+          icon: 'tabler:world-www',
+          title: { ar: 'التقديم أونلاين', en: 'Online applications' },
+          items: [
             {
               icon: 'tabler:world-www',
               title: { ar: 'الخدمات الحكومية أونلاين', en: 'Online government services' },
@@ -277,16 +371,7 @@ export const business = {
                 ar: 'مدرسة فاروق الباز، مدرسة WE للتكنولوجيا التطبيقية، والمدارس العسكرية',
                 en: 'Farouk El-Baz school, WE applied technology school and military schools',
               },
-            },
-            {
-              icon: 'tabler:anchor',
-              title: { ar: 'وثيقة التعارف', en: 'Acquaintance document (وثيقة تعارف)' },
-              detail: { ar: 'لتصاريح هيئة قناة السويس', en: 'For Suez Canal Authority permits' },
-            },
-            {
-              icon: 'tabler:file-certificate',
-              title: { ar: 'الأوراق والنماذج المطلوبة', en: 'Required forms and papers' },
-              detail: { ar: 'طباعة وتصوير وتجهيز الملف كاملًا', en: 'Printed, copied and put together for you' },
+              featured: true,
             },
           ],
         },
@@ -309,14 +394,18 @@ export const business = {
       items: [
         { item: { ar: 'كروت شخصية', en: 'Business cards' }, unit: { ar: '١٠٠ كارت', en: '100 cards' }, price: null, from: true },
         { item: { ar: 'فلاير A5', en: 'A5 flyer' }, unit: { ar: '١٠٠٠ نسخة', en: '1,000 copies' }, price: null, from: true },
-        { item: { ar: 'بنر', en: 'Banner' }, unit: { ar: 'للمتر المربع', en: 'per m²' }, price: null, from: true },
+        { item: { ar: 'بانر فليكس', en: 'Flex banner' }, unit: { ar: 'للمتر المربع', en: 'per m²' }, price: null, from: true },
+        { item: { ar: 'فينيل', en: 'Vinyl' }, unit: { ar: 'للمتر المربع', en: 'per m²' }, price: null, from: true },
+        { item: { ar: 'برنت كات', en: 'Print & cut' }, unit: { ar: 'للمتر المربع', en: 'per m²' }, price: null, from: true },
       ],
     },
     {
-      title: { ar: 'الكتابة والخدمات', en: 'Writing and services' },
+      title: { ar: 'الكتابة والترجمة', en: 'Writing and translation' },
       items: [
         { item: { ar: 'كتابة طلب أو خطاب رسمي', en: 'Official letter or request' }, unit: { ar: 'للطلب', en: 'each' }, price: null },
         { item: { ar: 'سيرة ذاتية (CV)', en: 'CV' }, unit: { ar: 'للسيرة', en: 'each' }, price: null, from: true },
+        { item: { ar: 'كتابة كتاب على الكمبيوتر', en: 'Book typing' }, unit: { ar: 'للصفحة', en: 'per page' }, price: null, from: true },
+        { item: { ar: 'ترجمة', en: 'Translation' }, unit: { ar: 'للصفحة', en: 'per page' }, price: null, from: true },
       ],
     },
   ] as PriceCategory[],
@@ -352,6 +441,13 @@ export const business = {
       a: {
         ar: 'نقدًا في الفرع أو عند الاستلام.',
         en: 'In cash at the branch or on delivery.',
+      },
+    },
+    {
+      q: { ar: 'هل يمكن التعامل معكم من خارج مصر؟', en: 'Can I work with you from outside Egypt?' },
+      a: {
+        ar: 'نعم. أرسل الكتاب أو المستند على واتساب أو البريد الإلكتروني من أي دولة عربية، ونرسله لك جاهزًا إلكترونيًا بعد الكتابة أو التنسيق أو الترجمة.',
+        en: 'Yes. Send your book or document on WhatsApp or by email from any Arab country, and we send it back ready after typing, formatting or translation.',
       },
     },
     {

@@ -1,0 +1,32 @@
+---
+import { Icon } from 'astro-icon/components';
+import { business } from '~/data/business';
+import { ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+  /** "dark" for the footer, "light" for page content. */
+  tone?: 'light' | 'dark';
+}
+const { lang, tone = 'light' } = Astro.props;
+const dark = tone === 'dark';
+---
+
+<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+  <span class:list={['font-semibold', dark ? 'text-white' : 'text-heading']}>{ui.payments.title[lang]}:</span>
+  <ul class="flex flex-wrap gap-2">
+    {
+      business.payments.map((p) => (
+        <li
+          class:list={[
+            'inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium',
+            dark ? 'bg-white/10 text-white' : 'border border-heading/15 bg-white text-heading',
+          ]}
+        >
+          <Icon name={p.icon} class:list={['size-4', dark ? 'text-white/80' : 'text-primary']} aria-hidden="true" />
+          {p.label[lang]}
+        </li>
+      ))
+    }
+  </ul>
+</div>

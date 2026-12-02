@@ -1,6 +1,7 @@
 ---
 import { business } from '~/data/business';
 import { href, num, ui, type Lang } from '~/i18n/ui';
+import PaymentMethods from './PaymentMethods.astro';
 
 export interface Props {
   lang: Lang;
@@ -12,6 +13,9 @@ const money = (n: number) => `${num(new Intl.NumberFormat('en-US').format(n), la
 
 <section class="wrap py-12 md:py-20">
   <p class="max-w-2xl text-muted">{ui.sections.pricesLead[lang]}</p>
+  <div class="mt-5">
+    <PaymentMethods lang={lang} />
+  </div>
   <div class="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-x-16">
     {
       business.prices.map((cat) => (

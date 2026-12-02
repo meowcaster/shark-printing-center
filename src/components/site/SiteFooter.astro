@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import BrandLogo from './BrandLogo.astro';
 import InkStrip from './InkStrip.astro';
+import PaymentMethods from './PaymentMethods.astro';
 import { business } from '~/data/business';
 import { href, switchLangPath, ui, type Lang } from '~/i18n/ui';
 import { prettyPhone, telLink } from '~/utils/biz';
@@ -100,6 +101,11 @@ const pages = [
           </a>
         </li>
       </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="wrap py-5">
+      <PaymentMethods lang={lang} tone="dark" />
     </div>
   </div>
   <div class="border-t border-white/10">

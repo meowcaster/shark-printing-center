@@ -163,6 +163,9 @@ const strings = {
     email: { ar: 'البريد الإلكتروني', en: 'Email' },
     pages: { ar: 'الصفحات', en: 'Pages' },
   },
+  payments: {
+    title: { ar: 'طرق الدفع', en: 'Ways to pay' },
+  },
   map: {
     label: { ar: 'خريطة فروع مركز شارك', en: 'Map of Shark branches' },
     gps: { ar: 'إحداثيات GPS', en: 'GPS coordinates' },

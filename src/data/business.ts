@@ -110,6 +110,14 @@ export const business = {
   logo: undefined as ImageMetadata | undefined,
 
   email: 'markzshark381@gmail.com',
+
+  /** Accepted payment methods (shown in the footer, prices page and FAQ). */
+  payments: [
+    { icon: 'tabler:cash', label: { ar: 'كاش', en: 'Cash' } },
+    { icon: 'tabler:building-bank', label: { ar: 'إنستاباي', en: 'InstaPay' } },
+    { icon: 'tabler:device-mobile', label: { ar: 'فودافون كاش', en: 'Vodafone Cash' } },
+  ] as { icon: string; label: T }[],
+
   social: {
     facebook: 'https://www.facebook.com/profile.php?id=61584844321927',
   },
@@ -469,8 +477,8 @@ export const business = {
     {
       q: { ar: 'كيف أدفع؟', en: 'How do I pay?' },
       a: {
-        ar: 'نقدًا في الفرع أو عند الاستلام.',
-        en: 'In cash at the branch or on delivery.',
+        ar: 'كاش في الفرع أو عند الاستلام، أو تحويل على إنستاباي أو فودافون كاش. اطلب بيانات التحويل على واتساب.',
+        en: 'Cash at the branch or on delivery, or a transfer by InstaPay or Vodafone Cash. Ask for the transfer details on WhatsApp.',
       },
     },
     {

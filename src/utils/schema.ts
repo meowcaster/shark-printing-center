@@ -30,6 +30,7 @@ export const branchSchema = (b: Branch, lang: Lang) => ({
   ...(b.geo ? { geo: { '@type': 'GeoCoordinates', latitude: b.geo.lat, longitude: b.geo.lng }, hasMap: b.mapUrl } : {}),
   openingHoursSpecification: hoursSchema(b.hours),
   areaServed: business.city[lang],
+  paymentAccepted: business.payments.map((p) => p.label.en).join(', '),
 });
 
 export const organizationSchema = (lang: Lang) => ({

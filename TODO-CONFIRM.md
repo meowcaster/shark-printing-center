@@ -17,7 +17,7 @@ Live preview: https://shark-printing-center.vercel.app
 
 ## Nice to have
 - [ ] **Prices**: B&W page, color page, binding, 100 business cards, 1,000 flyers, flex banner / vinyl / print & cut per m², official letter, CV, book typing per page, translation per page
-- [ ] **Payment**: cash only, or also Vodafone Cash / InstaPay?
+- [ ] **InstaPay / Vodafone Cash details**: show the transfer number on the site, or keep it for WhatsApp only? (site currently says "ask on WhatsApp")
 - [ ] **Photos** (6–12): front of each branch, machines, finished work (cards, banners, vinyl, wedding cards, binding). Put them in `src/assets/images/gallery/`
 - [ ] **Domain name** to buy, e.g. `sharkprint.com` or `markzshark.com`
 
@@ -34,3 +34,5 @@ Live preview: https://shark-printing-center.vercel.app
 - [x] Services added: banners, flex, vinyl, print & cut, book typing and formatting, translation, general and property taxes, commercial register, work record
 - [x] "اعمل معنا" and "تعاون معنا" forms (send by WhatsApp or email)
 - [x] GitHub repo + live preview on Vercel
+- [x] Payments: cash, InstaPay, Vodafone Cash (footer, prices page, FAQ)
+- [x] "اعمل معنا" / "تعاون معنا" shown at the end of every page

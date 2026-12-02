@@ -27,12 +27,12 @@ const grouped = service.groups.length > 1;
       href={href('/branches', lang)}
       data-picker="whatsapp"
       data-text={service.whatsappText[lang]}
-      class="btn-wa min-h-14 px-7 text-lg"
+      class="btn-wa min-h-14 px-4 text-lg sm:px-7"
     >
       <Icon name="tabler:brand-whatsapp" class="size-6" aria-hidden="true" />
       {ui.cta.orderService[lang]}
     </a>
-    <a href={href('/branches', lang)} data-picker="call" class="btn-ghost min-h-14 px-6 text-lg">
+    <a href={href('/branches', lang)} data-picker="call" class="btn-ghost min-h-14 px-4 text-lg sm:px-6">
       <Icon name="tabler:phone" class="size-5" aria-hidden="true" />
       {ui.cta.call[lang]}
     </a>

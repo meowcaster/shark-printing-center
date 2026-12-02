@@ -33,7 +33,7 @@ const others = business.branches.filter((b) => b.slug !== branch.slug);
           href={waLink(branch.whatsapp, ui.picker.defaultText[lang])}
           target="_blank"
           rel="noopener"
-          class="btn-wa min-h-14 px-7 text-lg"
+          class="btn-wa min-h-14 px-4 text-lg sm:px-7"
         >
           <Icon name="tabler:brand-whatsapp" class="size-6" aria-hidden="true" />
           {ui.cta.whatsappShort[lang]}
@@ -42,13 +42,13 @@ const others = business.branches.filter((b) => b.slug !== branch.slug);
     }
     {
       branch.phone && (
-        <a href={telLink(branch.phone)} class="btn-ghost min-h-14 px-6 text-lg">
+        <a href={telLink(branch.phone)} class="btn-ghost min-h-14 px-4 text-lg sm:px-6">
           <Icon name="tabler:phone" class="size-5" aria-hidden="true" />
           <span dir="ltr">{prettyPhone(branch.phone, 'en')}</span>
         </a>
       )
     }
-    <a href={directionsLink(branch)} target="_blank" rel="noopener" class="btn-ghost min-h-14 px-6 text-lg">
+    <a href={directionsLink(branch)} target="_blank" rel="noopener" class="btn-ghost min-h-14 px-4 text-lg sm:px-6">
       <Icon name="tabler:directions" class="size-5" aria-hidden="true" />
       {ui.cta.directions[lang]}
     </a>

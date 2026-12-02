@@ -50,7 +50,7 @@
 
 /* Buttons: one shape, three roles. Min 48px tall for thumbs. */
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-transparent px-5 text-base font-semibold leading-tight transition-colors duration-150 cursor-pointer select-none;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 text-center sm:whitespace-nowrap rounded-xl border-2 border-transparent px-5 text-base font-semibold leading-tight transition-colors duration-150 cursor-pointer select-none;
   @apply focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary;
 }
 

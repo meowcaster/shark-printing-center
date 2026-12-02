@@ -29,7 +29,7 @@ const otherLang: Lang = lang === 'ar' ? 'en' : 'ar';
 ---
 
 <header class="sticky top-0 z-40 border-b border-heading/10 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-  <div class="wrap flex h-[4.5rem] items-center gap-4">
+  <div class="wrap flex h-[4.5rem] items-center gap-2 sm:gap-4">
     <a href={href('/', lang)} class="shrink-0 rounded-lg" aria-label={ui.nav.home[lang]}>
       <BrandLogo lang={lang} />
     </a>
@@ -52,15 +52,18 @@ const otherLang: Lang = lang === 'ar' ? 'en' : 'ar';
       </ul>
     </nav>
 
-    <div class="ms-auto flex items-center gap-2 lg:ms-2">
+    <div class="ms-auto flex items-center gap-1 sm:gap-2 lg:ms-2">
       <a
         href={switchLangPath(Astro.url.pathname, otherLang)}
         hreflang={otherLang}
         lang={otherLang}
-        class="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 font-medium text-default hover:text-primary"
+        aria-label={ui.nav.otherLang[lang]}
+        class="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 font-medium text-default hover:text-primary sm:px-3"
       >
         <Icon name="tabler:language" class="size-5" aria-hidden="true" />
-        {ui.nav.otherLang[lang]}
+        {/* Narrow phones get a short label so the header never overflows */}
+        <span class="sm:hidden">{otherLang === 'en' ? 'EN' : 'ع'}</span>
+        <span class="hidden sm:inline">{ui.nav.otherLang[lang]}</span>
       </a>
       <a href={href('/branches', lang)} data-picker="whatsapp" class="btn-wa hidden min-h-11 lg:inline-flex">
         <Icon name="tabler:brand-whatsapp" class="size-5" aria-hidden="true" />

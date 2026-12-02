@@ -1,0 +1,32 @@
+---
+// "Or contact us directly": one number with WhatsApp and call buttons.
+import { Icon } from 'astro-icon/components';
+import { ui, type Lang } from '~/i18n/ui';
+import { prettyPhone, telLink, waLink } from '~/utils/biz';
+
+export interface Props {
+  lang: Lang;
+  phone: string;
+  whatsapp: string;
+  /** Pre-filled WhatsApp message. */
+  text: string;
+}
+const { lang, phone, whatsapp, text } = Astro.props;
+---
+
+<div class="mt-10 rounded-2xl border border-heading/10 bg-surface p-5">
+  <h2 class="text-lg font-bold">{ui.join.direct[lang]}</h2>
+  <a href={telLink(phone)} class="mt-2 inline-block text-2xl font-bold text-heading hover:text-primary" dir="ltr">
+    {prettyPhone(phone, 'en')}
+  </a>
+  <div class="mt-4 grid grid-cols-2 gap-2">
+    <a href={waLink(whatsapp, text)} target="_blank" rel="noopener" class="btn-wa min-h-12 px-3">
+      <Icon name="tabler:brand-whatsapp" class="size-5" aria-hidden="true" />
+      {ui.cta.whatsappShort[lang]}
+    </a>
+    <a href={telLink(phone)} class="btn-ghost min-h-12 px-3">
+      <Icon name="tabler:phone" class="size-5" aria-hidden="true" />
+      {ui.cta.callShort[lang]}
+    </a>
+  </div>
+</div>

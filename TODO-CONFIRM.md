@@ -4,8 +4,6 @@ What's waiting, what's done. Answers go into `src/data/business.ts` (just send t
 Live preview: https://shark-printing-center.vercel.app
 
 ## Waiting on Seif / the owner
-- [ ] **Owner's WhatsApp number** for the "تعاون معنا" (partner) form. Until then, requests go to the Shaarawy branch (01010162020)
-- [ ] **Job applications**: which WhatsApp number should receive them? (Shaarawy branch for now)
 - [ ] **Job list** on "اعمل معنا": designer, print technician, typist/book formatter, translator, customer service, delivery. Add or remove?
 - [ ] **Logo file**: the original, saved as `src/assets/images/logo.png`
 - [ ] **Fayrouz branch**: 01557389929 (poster) vs 01031933455 (WhatsApp card). Which takes calls, which takes WhatsApp?
@@ -34,5 +32,6 @@ Live preview: https://shark-printing-center.vercel.app
 - [x] Services added: banners, flex, vinyl, print & cut, book typing and formatting, translation, general and property taxes, commercial register, work record
 - [x] "اعمل معنا" and "تعاون معنا" forms (send by WhatsApp or email)
 - [x] GitHub repo + live preview on Vercel
-- [x] Payments: cash, InstaPay, Vodafone Cash (footer, prices page, FAQ)
+- [x] Payments: cash, InstaPay (with logo), Vodafone Cash (footer, prices page, FAQ)
+- [x] Jobs and partnerships contact: 01099399929 (forms + direct contact); everything else uses the branch numbers
 - [x] "اعمل معنا" / "تعاون معنا" shown at the end of every page

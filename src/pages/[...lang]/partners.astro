@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/Layout.astro';
 import PageHeader from '~/components/site/PageHeader.astro';
 import LeadForm, { type Field } from '~/components/site/LeadForm.astro';
+import DirectContact from '~/components/site/DirectContact.astro';
 
 import { business } from '~/data/business';
 import { langPaths, toLang, ui } from '~/i18n/ui';
@@ -39,6 +40,7 @@ const fields: Field[] = [
           ))
         }
       </ul>
+      <DirectContact lang={lang} phone={partnerships.phone} whatsapp={partnerships.whatsapp} text={ui.form.partnersSubject[lang]} />
     </section>
 
     <section class="rounded-3xl border border-heading/10 bg-white p-6 shadow-[0_12px_40px_-20px_rgb(13_23_38/0.25)] md:p-8">

@@ -192,6 +192,7 @@ const strings = {
     },
     partnersCta: { ar: 'ابدأ التعاون', en: 'Start working together' },
     typesTitle: { ar: 'أشكال التعاون', en: 'Ways to work together' },
+    direct: { ar: 'أو تواصل مباشرة', en: 'Or contact us directly' },
   },
   form: {
     name: { ar: 'الاسم بالكامل', en: 'Full name' },

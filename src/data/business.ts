@@ -130,8 +130,9 @@ export const business = {
 
   /** "Work with us" form: where applications go. */
   careers: {
-    // TODO: confirm which WhatsApp number should receive job applications (main branch for now)
-    whatsapp: '201010162020',
+    // Main contact for jobs (confirmed 2026-12-02)
+    phone: '01099399929',
+    whatsapp: '201099399929',
     email: 'markzshark381@gmail.com',
     roles: [
       { ar: 'مصمم جرافيك', en: 'Graphic designer' },
@@ -146,8 +147,9 @@ export const business = {
 
   /** "Partner with us" form: print shops and companies that want to work with the owner. */
   partnerships: {
-    // TODO: owner's WhatsApp number (Seif will send it). Main branch receives requests until then.
-    whatsapp: '201010162020',
+    // Main contact for partnerships (confirmed 2026-12-02)
+    phone: '01099399929',
+    whatsapp: '201099399929',
     email: 'markzshark381@gmail.com',
     types: [
       { ar: 'تنفيذ أعمال طباعة لصالحكم (بانرات، فينيل، برنت كات)', en: 'We print for you (banners, vinyl, print & cut)' },

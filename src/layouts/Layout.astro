@@ -1,0 +1,77 @@
+---
+import '~/assets/styles/tailwind.css';
+
+import { Font } from 'astro:assets';
+
+import CommonMeta from '~/components/common/CommonMeta.astro';
+import Favicons from '~/components/Favicons.astro';
+import CustomStyles from '~/components/CustomStyles.astro';
+import Metadata from '~/components/common/Metadata.astro';
+import SiteVerification from '~/components/common/SiteVerification.astro';
+import Analytics from '~/components/common/Analytics.astro';
+
+import SiteHeader from '~/components/site/SiteHeader.astro';
+import SiteFooter from '~/components/site/SiteFooter.astro';
+import ActionBar from '~/components/site/ActionBar.astro';
+import BranchPicker from '~/components/site/BranchPicker.astro';
+
+import { SITE } from 'astrowind:config';
+import { business } from '~/data/business';
+import { DIR, OG_LOCALE, switchLangPath, ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+  /** Page title without the business name. Omit on the home page. */
+  title?: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { lang, title, description, noindex = false } = Astro.props;
+
+const name = business.fullName[lang];
+const fullTitle = title ? `${title} | ${name}` : `${name} | ${business.city[lang]}`;
+
+const path = Astro.url.pathname;
+const altAr = new URL(switchLangPath(path, 'ar'), SITE.site).toString();
+const altEn = new URL(switchLangPath(path, 'en'), SITE.site).toString();
+---
+
+<!doctype html>
+<html lang={lang} dir={DIR[lang]}>
+  <head>
+    <CommonMeta />
+    <Favicons />
+    <Font cssVariable="--font-brand" preload />
+    <CustomStyles />
+    <Metadata
+      title={fullTitle}
+      ignoreTitleTemplate
+      description={description}
+      robots={noindex ? { index: false, follow: false } : undefined}
+      openGraph={{ locale: OG_LOCALE[lang], siteName: name }}
+    />
+    <link rel="alternate" hreflang="ar" href={altAr} />
+    <link rel="alternate" hreflang="en" href={altEn} />
+    <link rel="alternate" hreflang="x-default" href={altAr} />
+    <meta name="theme-color" content="#ffffff" />
+    <SiteVerification />
+    <Analytics />
+    <slot name="head" />
+  </head>
+
+  <body class="antialiased text-default bg-page min-h-screen flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow"
+      >{ui.nav.skip[lang]}</a
+    >
+    <SiteHeader lang={lang} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+    <ActionBar lang={lang} />
+    <BranchPicker lang={lang} />
+  </body>
+</html>

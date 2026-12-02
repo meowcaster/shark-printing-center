@@ -1,0 +1,36 @@
+---
+import { Icon } from 'astro-icon/components';
+import InkStrip from './InkStrip.astro';
+import { href, ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+  /** Pre-filled WhatsApp text for this page's context. */
+  text?: string;
+}
+const { lang, text } = Astro.props;
+---
+
+<section class="bg-primary text-white">
+  <div class="wrap flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-16">
+    <div class="max-w-xl">
+      <h2 class="text-3xl font-bold text-white md:text-4xl">{ui.sections.closing[lang]}</h2>
+      <p class="mt-3 text-lg text-white/85">{ui.sections.closingLead[lang]}</p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a href={href('/branches', lang)} data-picker="whatsapp" data-text={text} class="btn-wa min-h-14 px-7 text-lg">
+        <Icon name="tabler:brand-whatsapp" class="size-6" aria-hidden="true" />
+        {ui.cta.whatsapp[lang]}
+      </a>
+      <a
+        href={href('/branches', lang)}
+        data-picker="call"
+        class="btn min-h-14 border-white/40 px-6 text-lg text-white hover:border-white hover:bg-white/10"
+      >
+        <Icon name="tabler:phone" class="size-5" aria-hidden="true" />
+        {ui.cta.call[lang]}
+      </a>
+    </div>
+  </div>
+  <InkStrip class="h-1.5" />
+</section>

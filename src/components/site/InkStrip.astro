@@ -1,0 +1,15 @@
+---
+// A printer's colour control strip: solid C, M, Y, K patches. Used as a thin
+// rule (footer) and as part of the proof sheet in the hero.
+export interface Props {
+  class?: string;
+}
+const { class: className = 'h-1.5' } = Astro.props;
+---
+
+<div class:list={['grid grid-cols-4', className]} aria-hidden="true">
+  <span class="bg-ink-c"></span>
+  <span class="bg-ink-m"></span>
+  <span class="bg-ink-y"></span>
+  <span class="bg-ink-k"></span>
+</div>

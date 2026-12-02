@@ -1,0 +1,52 @@
+---
+// Stand-in for the logo mark: four ink drops (C, M, Y, K) turning around a
+// centre, like Shark's logo. Replaced by the real logo file once it is added.
+// `animate` lays the inks down one by one in press order (C → M → Y → K).
+export interface Props {
+  class?: string;
+  animate?: boolean;
+}
+const { class: className = 'size-9', animate = false } = Astro.props;
+
+const drop = 'M12 12C10.4 9.6 3.2 11 3.2 6.6a4.4 4.4 0 0 1 8.6-1.3C12.6 7.6 12.9 10 12 12Z';
+const inks = ['var(--ink-c)', 'var(--ink-m)', 'var(--ink-y)', 'var(--ink-k)'];
+---
+
+<svg viewBox="0 0 24 24" class:list={[className, animate && 'ink-animate']} aria-hidden="true" focusable="false">
+  <g class="frame">
+    <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="3" fill="none" stroke="#8a8a8a" stroke-width=".6" transform="rotate(15 12 12)"
+    ></rect>
+    <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="3" fill="none" stroke="#8a8a8a" stroke-width=".6" transform="rotate(60 12 12)"
+    ></rect>
+  </g>
+  {
+    inks.map((fill, i) => (
+      <g transform={`rotate(${i * 90} 12 12)`}>
+        <path class="drop" style={`--i:${i}`} d={drop} fill={fill} opacity=".92" />
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  .ink-animate .drop {
+    transform-box: view-box;
+    transform-origin: 12px 12px;
+    animation: lay 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(180ms + var(--i) * 170ms);
+  }
+  .ink-animate .frame {
+    animation: frame 700ms ease-out both;
+  }
+  @keyframes lay {
+    from {
+      opacity: 0;
+      transform: rotate(-35deg) scale(0.6);
+    }
+  }
+  @keyframes frame {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

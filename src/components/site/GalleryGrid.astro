@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { business } from '~/data/business';
+import { href, ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+  limit?: number;
+  heading?: boolean;
+  showMore?: boolean;
+}
+const { lang, limit, heading = true, showMore = false } = Astro.props;
+
+const photos = business.gallery.filter((g) => g.src).slice(0, limit);
+// Until real photos are added, show empty frames so the layout is visible.
+const placeholders = photos.length ? 0 : (limit ?? 6);
+---
+
+<section class="wrap py-16 md:py-24">
+  {
+    heading && (
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="text-3xl font-bold md:text-4xl">{ui.sections.gallery[lang]}</h2>
+        {showMore && (
+          <a
+            href={href('/gallery', lang)}
+            class="inline-flex min-h-11 items-center font-semibold text-primary underline decoration-2 underline-offset-8 hover:text-secondary"
+          >
+            {ui.cta.moreWork[lang]}
+          </a>
+        )}
+      </div>
+    )
+  }
+  <ul class:list={['grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4', heading && 'mt-10']}>
+    {
+      photos.map((p) => (
+        <li class="overflow-hidden rounded-2xl bg-surface">
+          <Image
+            src={p.src!}
+            alt={p.alt[lang]}
+            widths={[360, 720]}
+            sizes="(min-width: 768px) 33vw, 50vw"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </li>
+      ))
+    }
+    {
+      Array.from({ length: placeholders }).map(() => (
+        <li class="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-heading/15 bg-surface text-muted">
+          <Icon name="tabler:photo" class="size-8" aria-hidden="true" />
+          <span class="text-sm">{ui.gallery.placeholder[lang]}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

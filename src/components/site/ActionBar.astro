@@ -1,0 +1,32 @@
+---
+// Always-visible actions on phones: WhatsApp, call, directions. Each opens the
+// branch picker (which suggests the nearest open branch). Without JavaScript the
+// links fall back to the branches page.
+import { Icon } from 'astro-icon/components';
+import { href, ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fallback = href('/branches', lang);
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-heading/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+>
+  <div class="mx-auto grid max-w-xl grid-cols-[1.6fr_1fr_1fr] gap-2 px-3 py-2.5">
+    <a href={fallback} data-picker="whatsapp" class="btn-wa px-3">
+      <Icon name="tabler:brand-whatsapp" class="size-6" aria-hidden="true" />
+      {ui.cta.whatsappShort[lang]}
+    </a>
+    <a href={fallback} data-picker="call" class="btn-ghost px-2">
+      <Icon name="tabler:phone" class="size-5" aria-hidden="true" />
+      {ui.cta.callShort[lang]}
+    </a>
+    <a href={fallback} data-picker="map" class="btn-ghost px-2">
+      <Icon name="tabler:map-pin" class="size-5" aria-hidden="true" />
+      {ui.cta.directionsShort[lang]}
+    </a>
+  </div>
+</div>

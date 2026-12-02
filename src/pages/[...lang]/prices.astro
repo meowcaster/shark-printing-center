@@ -1,0 +1,19 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import PageHeader from '~/components/site/PageHeader.astro';
+import PriceTable from '~/components/site/PriceTable.astro';
+import ClosingCta from '~/components/site/ClosingCta.astro';
+
+import { langPaths, toLang, ui } from '~/i18n/ui';
+
+export const getStaticPaths = langPaths;
+
+const lang = toLang(Astro.params.lang);
+const title = ui.nav.prices[lang];
+---
+
+<Layout lang={lang} title={title} description={ui.sections.pricesLead[lang]}>
+  <PageHeader title={title} />
+  <PriceTable lang={lang} />
+  <ClosingCta lang={lang} />
+</Layout>

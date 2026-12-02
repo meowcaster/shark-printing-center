@@ -1,0 +1,86 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/Layout.astro';
+import PageHeader from '~/components/site/PageHeader.astro';
+import OrderSteps from '~/components/site/OrderSteps.astro';
+import ClosingCta from '~/components/site/ClosingCta.astro';
+
+import { business, type Service } from '~/data/business';
+import { href, toLang, ui } from '~/i18n/ui';
+
+export function getStaticPaths() {
+  return business.services.flatMap((service) => [
+    { params: { lang: undefined, slug: service.slug }, props: { service } },
+    { params: { lang: 'en', slug: service.slug }, props: { service } },
+  ]);
+}
+
+const lang = toLang(Astro.params.lang);
+const { service } = Astro.props as { service: Service };
+const others = business.services.filter((s) => s.slug !== service.slug);
+const grouped = service.groups.length > 1;
+---
+
+<Layout lang={lang} title={service.title[lang]} description={service.summary[lang]}>
+  <PageHeader title={service.title[lang]} lead={service.summary[lang]}>
+    <a
+      href={href('/branches', lang)}
+      data-picker="whatsapp"
+      data-text={service.whatsappText[lang]}
+      class="btn-wa min-h-14 px-7 text-lg"
+    >
+      <Icon name="tabler:brand-whatsapp" class="size-6" aria-hidden="true" />
+      {ui.cta.orderService[lang]}
+    </a>
+    <a href={href('/branches', lang)} data-picker="call" class="btn-ghost min-h-14 px-6 text-lg">
+      <Icon name="tabler:phone" class="size-5" aria-hidden="true" />
+      {ui.cta.call[lang]}
+    </a>
+  </PageHeader>
+
+  <div class="wrap space-y-14 py-14 md:py-20">
+    {
+      service.groups.map((g) => (
+        <section>
+          {grouped && (
+            <h2 class="flex items-center gap-3 text-2xl font-bold md:text-3xl">
+              <Icon name={g.icon} class="size-7 text-primary" aria-hidden="true" />
+              {g.title[lang]}
+            </h2>
+          )}
+          <ul class:list={['grid gap-x-10 sm:grid-cols-2', grouped && 'mt-5']}>
+            {g.items.map((item) => (
+              <li class="flex items-start gap-3 border-b border-heading/10 py-4">
+                <Icon name={item.icon} class="mt-0.5 size-6 shrink-0 text-primary" aria-hidden="true" />
+                <span>
+                  <span class="block text-lg font-semibold text-heading">{item.title[lang]}</span>
+                  {item.detail && <span class="block text-muted">{item.detail[lang]}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <OrderSteps lang={lang} />
+
+  <section class="wrap py-14 md:py-20">
+    <h2 class="text-2xl font-bold">{ui.cta.allServices[lang]}</h2>
+    <ul class="mt-5 flex flex-wrap gap-3">
+      {
+        others.map((s) => (
+          <li>
+            <a href={href(`/services/${s.slug}`, lang)} class="btn-ghost">
+              <Icon name={s.icon} class="size-5 text-primary" aria-hidden="true" />
+              {s.title[lang]}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <ClosingCta lang={lang} text={service.whatsappText[lang]} />
+</Layout>

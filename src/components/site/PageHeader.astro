@@ -1,0 +1,22 @@
+---
+// Header band for inner pages: title, one line of context, optional actions.
+export interface Props {
+  title: string;
+  lead?: string;
+}
+const { title, lead } = Astro.props;
+---
+
+<section class="border-b border-heading/10 bg-surface">
+  <div class="wrap py-10 md:py-16">
+    <h1 class="max-w-3xl text-4xl leading-tight font-extrabold md:text-5xl">{title}</h1>
+    {lead && <p class="mt-4 max-w-2xl text-lg text-muted md:text-xl">{lead}</p>}
+    {
+      Astro.slots.has('default') && (
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</section>

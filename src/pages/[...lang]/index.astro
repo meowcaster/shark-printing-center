@@ -1,0 +1,31 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import ProofHero from '~/components/site/ProofHero.astro';
+import ServicesOverview from '~/components/site/ServicesOverview.astro';
+import OrderSteps from '~/components/site/OrderSteps.astro';
+import BranchCards from '~/components/site/BranchCards.astro';
+import GalleryGrid from '~/components/site/GalleryGrid.astro';
+import FaqList from '~/components/site/FaqList.astro';
+import ClosingCta from '~/components/site/ClosingCta.astro';
+
+import { business } from '~/data/business';
+import { langPaths, toLang } from '~/i18n/ui';
+import { branchSchema, organizationSchema } from '~/utils/schema';
+
+export const getStaticPaths = langPaths;
+
+const lang = toLang(Astro.params.lang);
+const schema = [organizationSchema(lang), ...business.branches.map((b) => branchSchema(b, lang))];
+---
+
+<Layout lang={lang} description={business.hero.lead[lang]}>
+  <StructuredData slot="head" schema={schema} />
+  <ProofHero lang={lang} />
+  <ServicesOverview lang={lang} />
+  <OrderSteps lang={lang} />
+  <BranchCards lang={lang} />
+  <GalleryGrid lang={lang} limit={6} showMore />
+  <FaqList lang={lang} />
+  <ClosingCta lang={lang} />
+</Layout>

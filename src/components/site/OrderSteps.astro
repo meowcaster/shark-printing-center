@@ -1,0 +1,38 @@
+---
+// The ordering process really is a sequence, so the steps are numbered.
+// The dashed line between them is a cutting line, as on a print layout.
+import { num, ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section class="bg-surface">
+  <div class="wrap py-16 md:py-24">
+    <h2 class="max-w-xl text-3xl font-bold md:text-4xl">{ui.sections.steps[lang]}</h2>
+    <div class="relative mt-10 md:mt-12">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-[8%] top-7 hidden border-t-2 border-dashed border-heading/20 md:block"
+    >
+    </div>
+    <ol class="grid gap-8 md:grid-cols-3 md:gap-10">
+      {
+        ui.steps.map((step, i) => (
+          <li class="relative flex gap-4 md:block">
+            <span class="relative z-10 inline-flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-white text-2xl font-bold text-primary">
+              {num(i + 1, lang)}
+            </span>
+            <div class="md:mt-5">
+              <h3 class="text-xl font-bold">{step.title[lang]}</h3>
+              <p class="mt-1.5 text-muted">{step.text[lang]}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    </div>
+  </div>
+</section>

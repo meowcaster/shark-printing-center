@@ -1,0 +1,43 @@
+---
+// Brand tokens. Colors come from the client file (src/data/business.ts), the
+// font from Astro's Fonts API (`--font-brand`, see astro.config.ts).
+import { business } from '~/data/business';
+
+const { brand, primary, primaryDark, surface } = business.colors;
+
+const css = `
+  :root {
+    --aw-font-sans: var(--font-brand);
+    --aw-font-serif: var(--font-brand);
+    --aw-font-heading: var(--font-brand);
+
+    --aw-color-primary: ${primary};
+    --aw-color-secondary: ${primaryDark};
+    --aw-color-accent: ${brand};
+    --aw-color-surface: ${surface};
+
+    --aw-color-text-heading: #0d1726;
+    --aw-color-text-default: #1c2533;
+    --aw-color-text-muted: #4f5b6b;
+    --aw-color-bg-page: #ffffff;
+    --aw-color-bg-page-dark: #0d1726;
+
+    /* Process inks, matched to the logo's four ink drops */
+    --ink-c: #2aa3df;
+    --ink-m: #e2388d;
+    --ink-y: #f5d83a;
+    --ink-k: #231f20;
+
+    /* WhatsApp: brand green with dark text for readable contrast */
+    --wa: #25d366;
+    --wa-hover: #1fbf5b;
+    --wa-ink: #05301a;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, ${primary} 22%, white);
+  }
+`;
+---
+
+<style is:inline set:html={css} />

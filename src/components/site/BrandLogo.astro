@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import InkMark from './InkMark.astro';
+import { business } from '~/data/business';
+import type { Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+  size?: 'sm' | 'lg';
+}
+const { lang, size = 'sm' } = Astro.props;
+const big = size === 'lg';
+---
+
+{
+  business.logo ? (
+    <Image
+      src={business.logo}
+      alt={business.name[lang]}
+      class={big ? 'h-16 w-auto' : 'h-11 w-auto'}
+      loading="eager"
+      widths={[160, 320]}
+      sizes={big ? '160px' : '120px'}
+    />
+  ) : (
+    <span class="inline-flex items-center gap-2.5">
+      <InkMark class={big ? 'size-12' : 'size-10'} />
+      <span class="flex flex-col leading-none" dir="ltr" lang="en" aria-hidden="true">
+        <span class:list={['font-semibold text-brand', big ? 'text-3xl' : 'text-2xl']} style="letter-spacing:.02em">
+          SHARK
+        </span>
+        <span class:list={['text-heading', big ? 'mt-1.5 text-sm' : 'mt-1 text-[0.7rem]']} style="letter-spacing:.14em">
+          Printing Center
+        </span>
+      </span>
+      <span class="sr-only">{business.name[lang]}</span>
+    </span>
+  )
+}

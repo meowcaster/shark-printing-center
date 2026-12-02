@@ -1,0 +1,39 @@
+---
+import { Icon } from 'astro-icon/components';
+import { business } from '~/data/business';
+import { ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: lang,
+  mainEntity: business.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q[lang],
+    acceptedAnswer: { '@type': 'Answer', text: f.a[lang] },
+  })),
+};
+---
+
+<section class="wrap grid gap-8 py-16 md:py-24 lg:grid-cols-[1fr_2fr] lg:gap-16">
+  <h2 class="text-3xl font-bold md:text-4xl">{ui.sections.faq[lang]}</h2>
+  <div class="divide-y divide-heading/10 border-y border-heading/10">
+    {
+      business.faqs.map((f) => (
+        <details class="group">
+          <summary class="flex min-h-16 cursor-pointer items-center justify-between gap-4 py-4 text-lg font-semibold text-heading hover:text-primary">
+            {f.q[lang]}
+            <Icon name="tabler:plus" class="size-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
+          </summary>
+          <p class="pb-5 text-muted">{f.a[lang]}</p>
+        </details>
+      ))
+    }
+  </div>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>

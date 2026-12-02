@@ -1,0 +1,19 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import PageHeader from '~/components/site/PageHeader.astro';
+import GalleryGrid from '~/components/site/GalleryGrid.astro';
+import ClosingCta from '~/components/site/ClosingCta.astro';
+
+import { langPaths, toLang, ui } from '~/i18n/ui';
+
+export const getStaticPaths = langPaths;
+
+const lang = toLang(Astro.params.lang);
+const title = ui.nav.gallery[lang];
+---
+
+<Layout lang={lang} title={title} description={ui.gallery.lead[lang]}>
+  <PageHeader title={title} lead={ui.gallery.lead[lang]} />
+  <GalleryGrid lang={lang} heading={false} limit={12} />
+  <ClosingCta lang={lang} />
+</Layout>

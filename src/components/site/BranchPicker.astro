@@ -1,0 +1,247 @@
+---
+/**
+ * One dialog for every "WhatsApp / Call / Directions" button on the site.
+ * Any element with data-picker="whatsapp|call|map" (and optional data-text for
+ * the pre-filled WhatsApp message) opens it. If the visitor allows location,
+ * branches are sorted so the nearest open branch comes first.
+ */
+import { Icon } from 'astro-icon/components';
+import { business } from '~/data/business';
+import { ui, type Lang } from '~/i18n/ui';
+import { directionsLink, telLink } from '~/utils/biz';
+
+export interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const titles = {
+  whatsapp: ui.picker.title.whatsapp[lang],
+  call: ui.picker.title.call[lang],
+  map: ui.picker.title.map[lang],
+};
+const labels = {
+  locating: ui.picker.locating[lang],
+  denied: ui.picker.denied[lang],
+  nearest: ui.picker.nearest[lang],
+  nearestOpen: ui.picker.nearestOpen[lang],
+  km: ui.picker.km[lang],
+  m: ui.picker.m[lang],
+};
+---
+
+<dialog
+  id="branch-picker"
+  aria-labelledby="picker-title"
+  data-lang={lang}
+  data-titles={JSON.stringify(titles)}
+  data-labels={JSON.stringify(labels)}
+  data-default-text={ui.picker.defaultText[lang]}
+  class="m-0 mt-auto max-h-[88dvh] w-full max-w-none overflow-y-auto rounded-t-3xl border-0 bg-white p-0 text-default shadow-2xl backdrop:bg-black/55 sm:m-auto sm:max-w-md sm:rounded-3xl"
+>
+  <div class="px-5 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-6">
+    <div class="flex items-start gap-3">
+      <h2 id="picker-title" class="pt-1.5 text-xl font-bold" data-title>{titles.whatsapp}</h2>
+      <button
+        type="button"
+        data-close
+        class="ms-auto inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-heading hover:bg-heading/10"
+      >
+        <Icon name="tabler:x" class="size-5" aria-hidden="true" />
+        <span class="sr-only">{ui.nav.close[lang]}</span>
+      </button>
+    </div>
+
+    <p data-geo-status class="min-h-6 text-sm text-muted" aria-live="polite"></p>
+
+    <ul class="mt-2 space-y-2.5" data-list>
+      {
+        business.branches.map((b) => (
+          <li
+            data-branch
+            data-wa={b.whatsapp}
+            data-tel={telLink(b.phone)}
+            data-map={directionsLink(b)}
+            data-lat={b.geo?.lat}
+            data-lng={b.geo?.lng}
+          >
+            <a
+              data-link
+              class="flex items-center gap-3 rounded-2xl border-2 border-heading/10 p-4 transition-colors hover:border-primary aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[nearest]:border-primary data-[nearest]:bg-primary/5"
+            >
+              <span class="min-w-0 flex-1">
+                <span
+                  data-badge
+                  hidden
+                  class="mb-1.5 inline-block rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-white"
+                />
+                <span class="block text-lg font-semibold leading-snug text-heading">{b.name[lang]}</span>
+                <span class="block text-sm text-muted">{b.area[lang]}</span>
+                <span class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                  <span
+                    data-open-status
+                    hidden
+                    data-hours={JSON.stringify(b.hours)}
+                    data-open-label={ui.hours.openNow[lang]}
+                    data-closed-label={ui.hours.closedNow[lang]}
+                    class="inline-flex items-center gap-1.5 font-medium data-[state=closed]:text-muted data-[state=open]:text-green-700"
+                  >
+                    <span class="size-2 rounded-full bg-current" aria-hidden="true" />
+                    <span data-label />
+                  </span>
+                  <span data-distance class="text-muted" />
+                </span>
+              </span>
+              <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-surface text-primary">
+                <Icon name="tabler:brand-whatsapp" class="size-6" data-icon="whatsapp" aria-hidden="true" />
+                <Icon name="tabler:phone" class="hidden size-6" data-icon="call" aria-hidden="true" />
+                <Icon name="tabler:directions" class="hidden size-6" data-icon="map" aria-hidden="true" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <button type="button" data-locate hidden class="btn-ghost mt-3 w-full">
+      <Icon name="tabler:current-location" class="size-5" aria-hidden="true" />
+      {ui.picker.locate[lang]}
+    </button>
+
+    <p class="mt-4 flex items-start gap-1.5 text-xs leading-relaxed text-muted">
+      <Icon name="tabler:lock" class="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+      {ui.picker.privacy[lang]}
+    </p>
+  </div>
+</dialog>
+
+<script>
+  import {
+    cachedCoords,
+    distanceKm,
+    geoPermission,
+    isOpen,
+    locate,
+    paintOpenStatus,
+    type Coords,
+    type Hours,
+  } from '~/scripts/branches';
+
+  type Mode = 'whatsapp' | 'call' | 'map';
+
+  const dialog = document.getElementById('branch-picker') as HTMLDialogElement | null;
+
+  if (dialog) {
+    const titles = JSON.parse(dialog.dataset.titles || '{}') as Record<Mode, string>;
+    const labels = JSON.parse(dialog.dataset.labels || '{}') as Record<string, string>;
+    const locale = dialog.dataset.lang === 'ar' ? 'ar-EG' : 'en-GB';
+    const list = dialog.querySelector('[data-list]') as HTMLElement;
+    const items = [...dialog.querySelectorAll<HTMLElement>('[data-branch]')];
+    const status = dialog.querySelector('[data-geo-status]') as HTMLElement;
+    const locateBtn = dialog.querySelector('[data-locate]') as HTMLButtonElement;
+    const title = dialog.querySelector('[data-title]') as HTMLElement;
+
+    let mode: Mode = 'whatsapp';
+    let text = '';
+
+    const fmt = (n: number, digits = 0) => new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(n);
+
+    const hoursOf = (li: HTMLElement) =>
+      JSON.parse(li.querySelector<HTMLElement>('[data-open-status]')?.dataset.hours || '[]') as Hours;
+
+    function setLinks() {
+      items.forEach((li) => {
+        const a = li.querySelector('a[data-link]') as HTMLAnchorElement;
+        const url =
+          mode === 'whatsapp'
+            ? li.dataset.wa
+              ? `https://wa.me/${li.dataset.wa}?text=${encodeURIComponent(text)}`
+              : ''
+            : mode === 'call'
+              ? li.dataset.tel || ''
+              : li.dataset.map || '';
+
+        if (url) {
+          a.href = url;
+          a.removeAttribute('aria-disabled');
+        } else {
+          a.removeAttribute('href');
+          a.setAttribute('aria-disabled', 'true');
+        }
+        if (mode === 'call') {
+          a.removeAttribute('target');
+          a.removeAttribute('rel');
+        } else {
+          a.target = '_blank';
+          a.rel = 'noopener';
+        }
+        li.querySelectorAll<HTMLElement>('[data-icon]').forEach((i) => i.classList.toggle('hidden', i.dataset.icon !== mode));
+      });
+    }
+
+    /** Open branches first, each group nearest first. */
+    function sortBy(coords: Coords) {
+      const ranked = items
+        .filter((li) => li.dataset.lat && li.dataset.lng)
+        .map((li) => ({
+          li,
+          km: distanceKm(coords, { lat: Number(li.dataset.lat), lng: Number(li.dataset.lng) }),
+          open: isOpen(hoursOf(li)),
+        }))
+        .sort((a, b) => (a.open === b.open ? a.km - b.km : a.open ? -1 : 1));
+
+      ranked.forEach(({ li, km }, i) => {
+        list.appendChild(li);
+        const dist = li.querySelector('[data-distance]') as HTMLElement;
+        dist.textContent = km < 1 ? `${fmt(Math.max(50, Math.round((km * 1000) / 50) * 50))} ${labels.m}` : `${fmt(km, 1)} ${labels.km}`;
+        const first = i === 0;
+        const badge = li.querySelector('[data-badge]') as HTMLElement;
+        badge.hidden = !first;
+        if (first) badge.textContent = ranked[0].open ? labels.nearestOpen : labels.nearest;
+        li.querySelector('a[data-link]')?.toggleAttribute('data-nearest', first);
+      });
+      status.textContent = '';
+      locateBtn.hidden = true;
+    }
+
+    async function findNearest() {
+      const cached = cachedCoords();
+      if (cached) return sortBy(cached);
+      if ((await geoPermission()) === 'denied') return;
+      status.textContent = labels.locating;
+      try {
+        sortBy(await locate());
+      } catch {
+        status.textContent = labels.denied;
+        locateBtn.hidden = false;
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const trigger = (e.target as Element).closest<HTMLElement>('[data-picker]');
+      if (!trigger) return;
+      e.preventDefault();
+      mode = (trigger.dataset.picker as Mode) || 'whatsapp';
+      text = trigger.dataset.text || dialog.dataset.defaultText || '';
+      title.textContent = titles[mode];
+      setLinks();
+      paintOpenStatus(dialog);
+      dialog.showModal();
+      findNearest();
+    });
+
+    locateBtn.addEventListener('click', () => {
+      locateBtn.hidden = true;
+      findNearest();
+    });
+    dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+    // Tap on the dimmed backdrop closes it
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    // Leave the page tidy after choosing a branch
+    list.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a[href]')) setTimeout(() => dialog.close(), 300);
+    });
+  }
+</script>

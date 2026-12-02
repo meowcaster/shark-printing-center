@@ -1,0 +1,116 @@
+---
+import { Icon } from 'astro-icon/components';
+import { business } from '~/data/business';
+import { href, ui, type Lang } from '~/i18n/ui';
+import { directionsLink, formatHours, prettyPhone, telLink, waLink } from '~/utils/biz';
+
+export interface Props {
+  lang: Lang;
+  heading?: boolean;
+}
+const { lang, heading = true } = Astro.props;
+---
+
+<section id="branches" class="wrap py-16 md:py-24">
+  {heading && <h2 class="text-3xl font-bold md:text-4xl">{ui.sections.branches[lang]}</h2>}
+  <ul class:list={['grid gap-5 md:grid-cols-2 lg:grid-cols-3', heading && 'mt-10 md:mt-12']} data-branch-cards>
+    {
+      business.branches.map((b) => (
+        <li
+          class="flex flex-col rounded-3xl border border-heading/12 bg-white p-6 data-[nearest]:border-primary data-[nearest]:ring-2 data-[nearest]:ring-primary/20"
+          data-lat={b.geo?.lat}
+          data-lng={b.geo?.lng}
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span data-badge hidden class="mb-2 inline-block rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-white">
+                {ui.picker.nearest[lang]}
+              </span>
+              <h3 class="text-xl font-bold">
+                <a href={href(`/branches/${b.slug}`, lang)} class="hover:text-primary">
+                  {b.name[lang]}
+                </a>
+              </h3>
+              <p class="text-muted">{b.area[lang]}</p>
+            </div>
+            <span
+              data-open-status
+              hidden
+              data-hours={JSON.stringify(b.hours)}
+              data-open-label={ui.hours.openNow[lang]}
+              data-closed-label={ui.hours.closedNow[lang]}
+              class="mt-1 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-sm font-medium data-[state=closed]:text-muted data-[state=open]:bg-green-50 data-[state=open]:text-green-800"
+            >
+              <span class="size-2 rounded-full bg-current" aria-hidden="true" />
+              <span data-label />
+            </span>
+          </div>
+
+          <p class="mt-4 flex items-start gap-2">
+            <Icon name="tabler:map-pin" class="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
+            <span>{b.address[lang]}</span>
+          </p>
+          <dl class="mt-3 space-y-1 text-sm">
+            {formatHours(b.hours, lang).map((h) => (
+              <div class="flex flex-wrap gap-x-2">
+                <dt class="text-muted">{h.days}</dt>
+                <dd class="font-medium">{h.time}</dd>
+              </div>
+            ))}
+          </dl>
+          {b.phone && (
+            <p class="mt-3">
+              <a href={telLink(b.phone)} class="inline-flex min-h-10 items-center gap-2 font-semibold text-heading hover:text-primary" dir="ltr">
+                <Icon name="tabler:phone" class="size-5 text-primary" aria-hidden="true" />
+                {prettyPhone(b.phone, 'en')}
+              </a>
+            </p>
+          )}
+
+          <div class="mt-auto grid grid-cols-2 gap-2 pt-5">
+            {b.whatsapp && (
+              <a
+                href={waLink(b.whatsapp, ui.picker.defaultText[lang])}
+                target="_blank"
+                rel="noopener"
+                class="btn-wa col-span-2 min-h-12"
+              >
+                <Icon name="tabler:brand-whatsapp" class="size-5" aria-hidden="true" />
+                {ui.cta.whatsappShort[lang]}
+              </a>
+            )}
+            {b.phone && (
+              <a href={telLink(b.phone)} class="btn-ghost min-h-12 px-3">
+                <Icon name="tabler:phone" class="size-5" aria-hidden="true" />
+                {ui.cta.callShort[lang]}
+              </a>
+            )}
+            <a href={directionsLink(b)} target="_blank" rel="noopener" class="btn-ghost min-h-12 px-3">
+              <Icon name="tabler:directions" class="size-5" aria-hidden="true" />
+              {ui.cta.directions[lang]}
+            </a>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import { cachedCoords, distanceKm, paintOpenStatus } from '~/scripts/branches';
+
+  document.querySelectorAll<HTMLElement>('[data-branch-cards]').forEach((list) => {
+    paintOpenStatus(list);
+    // If the visitor already shared their location in the picker, mark the nearest branch.
+    const here = cachedCoords();
+    if (!here) return;
+    const cards = [...list.querySelectorAll<HTMLElement>('li[data-lat]')];
+    const nearest = cards
+      .map((li) => ({ li, km: distanceKm(here, { lat: Number(li.dataset.lat), lng: Number(li.dataset.lng) }) }))
+      .sort((a, b) => a.km - b.km)[0];
+    if (!nearest) return;
+    nearest.li.toggleAttribute('data-nearest', true);
+    const badge = nearest.li.querySelector<HTMLElement>('[data-badge]');
+    if (badge) badge.hidden = false;
+  });
+</script>

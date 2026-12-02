@@ -1,0 +1,24 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import PageHeader from '~/components/site/PageHeader.astro';
+import BranchCards from '~/components/site/BranchCards.astro';
+import ClosingCta from '~/components/site/ClosingCta.astro';
+
+import { business } from '~/data/business';
+import { langPaths, toLang, ui } from '~/i18n/ui';
+import { branchSchema } from '~/utils/schema';
+
+export const getStaticPaths = langPaths;
+
+const lang = toLang(Astro.params.lang);
+const title = ui.nav.branches[lang];
+const areas = business.branches.map((b) => b.area[lang]).join(lang === 'ar' ? '، ' : ', ');
+---
+
+<Layout lang={lang} title={title} description={`${business.fullName[lang]}: ${areas}`}>
+  <StructuredData slot="head" schema={business.branches.map((b) => branchSchema(b, lang))} />
+  <PageHeader title={title} lead={`${areas} – ${business.city[lang]}`} />
+  <BranchCards lang={lang} heading={false} />
+  <ClosingCta lang={lang} />
+</Layout>

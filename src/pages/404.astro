@@ -1,0 +1,23 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/Layout.astro';
+import { href, ui } from '~/i18n/ui';
+
+// One 404 for both languages: Arabic first, English underneath.
+---
+
+<Layout lang="ar" title={ui.notFound.title.ar} description={ui.notFound.text.ar} noindex>
+  <section class="wrap py-20 md:py-28">
+    <p class="text-7xl font-extrabold text-brand" lang="en">404</p>
+    <h1 class="mt-4 text-3xl font-bold md:text-4xl">{ui.notFound.title.ar}</h1>
+    <p class="mt-3 max-w-xl text-lg text-muted">{ui.notFound.text.ar}</p>
+    <p class="mt-2 max-w-xl text-muted" lang="en" dir="ltr">{ui.notFound.title.en}. {ui.notFound.text.en}</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href={href('/', 'ar')} class="btn-primary min-h-14 px-7 text-lg">{ui.notFound.home.ar}</a>
+      <a href={href('/branches', 'ar')} data-picker="whatsapp" class="btn-wa min-h-14 px-7 text-lg">
+        <Icon name="tabler:brand-whatsapp" class="size-6" aria-hidden="true" />
+        {ui.cta.whatsappShort.ar}
+      </a>
+    </div>
+  </section>
+</Layout>

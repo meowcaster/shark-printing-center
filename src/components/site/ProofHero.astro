@@ -1,0 +1,107 @@
+---
+/**
+ * The hero is laid out as a printer's proof sheet: crop marks at the corners,
+ * registration marks in the margin and a colour control strip along the edge.
+ * The "artwork" on the sheet is the headline and the ink mark.
+ */
+import { Icon } from 'astro-icon/components';
+import InkMark from './InkMark.astro';
+import { business } from '~/data/business';
+import { href, ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const facts = [
+  { icon: 'tabler:map-pin', text: ui.hero.branches[lang] },
+  { icon: 'tabler:truck-delivery', text: ui.hero.delivery[lang] },
+  { icon: 'tabler:clock', text: ui.hero.same[lang] },
+];
+
+const corners = [
+  'top-0 left-0 -translate-x-full -translate-y-full',
+  'top-0 right-0 translate-x-full -translate-y-full -scale-x-100',
+  'bottom-0 left-0 -translate-x-full translate-y-full -scale-y-100',
+  'bottom-0 right-0 translate-x-full translate-y-full -scale-100',
+];
+---
+
+<section class="bg-surface">
+  <div class="wrap py-8 md:py-16">
+    <div class="relative bg-white shadow-[0_1px_2px_rgb(13_23_38/0.06),0_12px_40px_-12px_rgb(13_23_38/0.18)]">
+      <!-- crop marks -->
+      {
+        corners.map((pos) => (
+          <svg viewBox="0 0 24 24" class:list={['absolute size-3.5 text-ink-k/55 md:size-6', pos]} aria-hidden="true">
+            <path d="M0 24h16M24 0v16" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" fill="none" />
+          </svg>
+        ))
+      }
+      <!-- registration marks -->
+      <svg
+        viewBox="0 0 24 24"
+        class="absolute top-0 left-1/2 hidden size-6 -translate-x-1/2 -translate-y-[130%] text-ink-k/55 md:block"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"></circle>
+        <path d="M12 0v24M0 12h24" stroke="currentColor" vector-effect="non-scaling-stroke"></path>
+      </svg>
+      <svg
+        viewBox="0 0 24 24"
+        class="absolute bottom-0 left-1/2 hidden size-6 -translate-x-1/2 translate-y-[130%] text-ink-k/55 md:block"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"></circle>
+        <path d="M12 0v24M0 12h24" stroke="currentColor" vector-effect="non-scaling-stroke"></path>
+      </svg>
+
+      <div class="grid items-center gap-8 px-6 pt-9 pb-12 md:px-12 md:pt-14 md:pb-16 lg:grid-cols-[1fr_auto] lg:gap-12 lg:px-16">
+        <div class="max-w-2xl">
+          <h1 class="text-[2.35rem] leading-[1.3] font-extrabold md:text-6xl md:leading-[1.25]">
+            {business.hero.title[lang]}
+          </h1>
+          <p class="mt-5 max-w-xl text-lg text-muted md:text-xl md:leading-relaxed">{business.hero.lead[lang]}</p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={href('/branches', lang)} data-picker="whatsapp" class="btn-wa min-h-14 px-7 text-lg">
+              <Icon name="tabler:brand-whatsapp" class="size-6" aria-hidden="true" />
+              {ui.cta.whatsapp[lang]}
+            </a>
+            <a href={href('/branches', lang)} data-picker="call" class="btn-ghost min-h-14 px-6 text-lg">
+              <Icon name="tabler:phone" class="size-5" aria-hidden="true" />
+              {ui.cta.call[lang]}
+            </a>
+          </div>
+
+          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-default">
+            {
+              facts.map((f) => (
+                <li class="inline-flex items-center gap-2">
+                  <Icon name={f.icon} class="size-5 text-primary" aria-hidden="true" />
+                  {f.text}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="relative hidden lg:block" aria-hidden="true">
+          <div
+            class="absolute -inset-8 opacity-60"
+            style="background-image:radial-gradient(var(--ink-c) 1.1px, transparent 1.3px);background-size:11px 11px;mask-image:radial-gradient(closest-side, #000 20%, transparent);-webkit-mask-image:radial-gradient(closest-side, #000 20%, transparent)"
+          >
+          </div>
+          <InkMark class="relative size-72" animate />
+        </div>
+      </div>
+
+      <!-- colour control strip -->
+      <div class="absolute inset-x-0 bottom-0 grid h-2.5 grid-cols-8" aria-hidden="true">
+        <span class="bg-ink-c"></span><span class="bg-ink-m"></span><span class="bg-ink-y"></span><span class="bg-ink-k"></span>
+        <span class="bg-ink-c/50"></span><span class="bg-ink-m/50"></span><span class="bg-ink-y/50"></span><span class="bg-ink-k/50"></span>
+      </div>
+    </div>
+  </div>
+</section>

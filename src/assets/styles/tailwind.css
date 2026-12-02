@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+@plugin "@tailwindcss/typography";
+
+/* shadcn/ui-compatible tokens derived from the --aw-* variables. */
+@import './shadcn.css';
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: var(--aw-color-primary);
+  --color-secondary: var(--aw-color-secondary);
+  --color-accent: var(--aw-color-accent);
+  --color-brand: var(--aw-color-accent);
+  --color-surface: var(--aw-color-surface);
+  --color-heading: var(--aw-color-text-heading);
+  --color-default: var(--aw-color-text-default);
+  --color-muted: var(--aw-color-text-muted);
+  --color-link: var(--aw-color-link, var(--aw-color-primary));
+
+  --color-ink-c: var(--ink-c);
+  --color-ink-m: var(--ink-m);
+  --color-ink-y: var(--ink-y);
+  --color-ink-k: var(--ink-k);
+  --color-wa: var(--wa);
+  --color-wa-hover: var(--wa-hover);
+  --color-wa-ink: var(--wa-ink);
+
+  --font-sans: var(--aw-font-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--aw-font-serif, ui-serif), ui-serif, Georgia, serif;
+  --font-heading: var(--aw-font-heading, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility bg-page {
+  background-color: var(--aw-color-bg-page);
+}
+
+@utility text-page {
+  color: var(--aw-color-text-default);
+}
+
+@utility text-muted {
+  color: var(--aw-color-text-muted);
+}
+
+/* Page container */
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+}
+
+/* Buttons: one shape, three roles. Min 48px tall for thumbs. */
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-transparent px-5 text-base font-semibold leading-tight transition-colors duration-150 cursor-pointer select-none;
+  @apply focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+
+@utility btn-wa {
+  @apply btn bg-wa text-wa-ink hover:bg-wa-hover;
+}
+
+@utility btn-primary {
+  @apply btn bg-primary text-white hover:bg-secondary;
+}
+
+@utility btn-ghost {
+  @apply btn border-heading/15 bg-white text-heading hover:border-primary hover:text-primary;
+}
+
+/* Arabic is a connected script: never letter-space it. */
+:lang(ar) * {
+  letter-spacing: 0 !important;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  :lang(en) body {
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    color: var(--aw-color-text-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--aw-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Native <details> FAQ marker */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}

@@ -1,0 +1,121 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/Layout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import PageHeader from '~/components/site/PageHeader.astro';
+import ClosingCta from '~/components/site/ClosingCta.astro';
+
+import { business, type Branch } from '~/data/business';
+import { href, toLang, ui } from '~/i18n/ui';
+import { directionsLink, formatHours, mapEmbed, prettyPhone, telLink, waLink } from '~/utils/biz';
+import { branchSchema } from '~/utils/schema';
+
+export function getStaticPaths() {
+  return business.branches.flatMap((branch) => [
+    { params: { lang: undefined, slug: branch.slug }, props: { branch } },
+    { params: { lang: 'en', slug: branch.slug }, props: { branch } },
+  ]);
+}
+
+const lang = toLang(Astro.params.lang);
+const { branch } = Astro.props as { branch: Branch };
+const embed = mapEmbed(branch);
+const others = business.branches.filter((b) => b.slug !== branch.slug);
+---
+
+<Layout lang={lang} title={branch.name[lang]} description={`${business.fullName[lang]} – ${branch.address[lang]}`}>
+  <StructuredData slot="head" schema={branchSchema(branch, lang)} />
+  <PageHeader title={`${business.name[lang]} – ${branch.name[lang]}`} lead={branch.address[lang]}>
+    {
+      branch.whatsapp && (
+        <a
+          href={waLink(branch.whatsapp, ui.picker.defaultText[lang])}
+          target="_blank"
+          rel="noopener"
+          class="btn-wa min-h-14 px-7 text-lg"
+        >
+          <Icon name="tabler:brand-whatsapp" class="size-6" aria-hidden="true" />
+          {ui.cta.whatsappShort[lang]}
+        </a>
+      )
+    }
+    {
+      branch.phone && (
+        <a href={telLink(branch.phone)} class="btn-ghost min-h-14 px-6 text-lg">
+          <Icon name="tabler:phone" class="size-5" aria-hidden="true" />
+          <span dir="ltr">{prettyPhone(branch.phone, 'en')}</span>
+        </a>
+      )
+    }
+    <a href={directionsLink(branch)} target="_blank" rel="noopener" class="btn-ghost min-h-14 px-6 text-lg">
+      <Icon name="tabler:directions" class="size-5" aria-hidden="true" />
+      {ui.cta.directions[lang]}
+    </a>
+  </PageHeader>
+
+  <div class="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-[1fr_1.4fr]">
+    <div>
+      <h2 class="text-2xl font-bold">{ui.hours.title[lang]}</h2>
+      <p
+        data-open-status
+        hidden
+        data-hours={JSON.stringify(branch.hours)}
+        data-open-label={ui.hours.openNow[lang]}
+        data-closed-label={ui.hours.closedNow[lang]}
+        class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 font-medium data-[state=closed]:text-muted data-[state=open]:bg-green-50 data-[state=open]:text-green-800"
+      >
+        <span class="size-2 rounded-full bg-current" aria-hidden="true"></span>
+        <span data-label></span>
+      </p>
+      <dl class="mt-4 divide-y divide-heading/10 border-y border-heading/10">
+        {
+          formatHours(branch.hours, lang).map((h) => (
+            <div class="flex flex-wrap justify-between gap-x-4 py-3">
+              <dt class="text-muted">{h.days}</dt>
+              <dd class="font-semibold">{h.time}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h2 class="mt-10 text-2xl font-bold">{ui.nav.branches[lang]}</h2>
+      <ul class="mt-4 space-y-2">
+        {
+          others.map((b) => (
+            <li>
+              <a
+                href={href(`/branches/${b.slug}`, lang)}
+                class="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:text-secondary"
+              >
+                <Icon name="tabler:map-pin" class="size-5" aria-hidden="true" />
+                {b.name[lang]}
+                <span class="font-normal text-muted">({b.area[lang]})</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    {
+      embed && (
+        <div class="overflow-hidden rounded-3xl border border-heading/10 bg-surface">
+          <iframe
+            src={embed}
+            title={`${ui.branch.map[lang]}: ${branch.name[lang]}`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="aspect-[4/3] h-full min-h-80 w-full border-0"
+          />
+        </div>
+      )
+    }
+  </div>
+
+  <ClosingCta lang={lang} />
+</Layout>
+
+<script>
+  import { paintOpenStatus } from '~/scripts/branches';
+  paintOpenStatus();
+</script>

@@ -1,0 +1,106 @@
+---
+import { Icon } from 'astro-icon/components';
+import BrandLogo from './BrandLogo.astro';
+import { href, switchLangPath, ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const links = [
+  { label: ui.nav.home[lang], to: href('/', lang) },
+  { label: ui.nav.services[lang], to: href('/services', lang) },
+  { label: ui.nav.prices[lang], to: href('/prices', lang) },
+  { label: ui.nav.gallery[lang], to: href('/gallery', lang) },
+  { label: ui.nav.branches[lang], to: href('/branches', lang) },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const home = href('/', lang);
+const isActive = (to: string) => (to === home ? path === home : path === to || path.startsWith(`${to}/`));
+const otherLang: Lang = lang === 'ar' ? 'en' : 'ar';
+---
+
+<header class="sticky top-0 z-40 border-b border-heading/10 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+  <div class="wrap flex h-[4.5rem] items-center gap-4">
+    <a href={href('/', lang)} class="shrink-0 rounded-lg" aria-label={ui.nav.home[lang]}>
+      <BrandLogo lang={lang} />
+    </a>
+
+    <nav class="ms-auto hidden lg:block" aria-label={ui.nav.menu[lang]}>
+      <ul class="flex items-center gap-1">
+        {
+          links.map((l) => (
+            <li>
+              <a
+                href={l.to}
+                aria-current={isActive(l.to) ? 'page' : undefined}
+                class="rounded-lg px-3 py-2 font-medium text-default hover:text-primary aria-[current=page]:text-primary aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[10px]"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="ms-auto flex items-center gap-2 lg:ms-2">
+      <a
+        href={switchLangPath(Astro.url.pathname, otherLang)}
+        hreflang={otherLang}
+        lang={otherLang}
+        class="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 font-medium text-default hover:text-primary"
+      >
+        <Icon name="tabler:language" class="size-5" aria-hidden="true" />
+        {ui.nav.otherLang[lang]}
+      </a>
+      <a href={href('/branches', lang)} data-picker="whatsapp" class="btn-wa hidden min-h-11 lg:inline-flex">
+        <Icon name="tabler:brand-whatsapp" class="size-5" aria-hidden="true" />
+        {ui.cta.whatsappShort[lang]}
+      </a>
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-lg text-heading hover:bg-surface lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+      >
+        <span class="sr-only">{ui.nav.menu[lang]}</span>
+        <Icon name="tabler:menu-2" class="size-6" data-icon-open aria-hidden="true" />
+        <Icon name="tabler:x" class="hidden size-6" data-icon-close aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="hidden border-t border-heading/10 bg-white lg:hidden" aria-label={ui.nav.menu[lang]}>
+    <ul class="wrap py-2">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.to}
+              aria-current={isActive(l.to) ? 'page' : undefined}
+              class="flex min-h-12 items-center border-b border-heading/5 text-lg font-medium last:border-0 aria-[current=page]:text-primary"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    panel?.classList.toggle('hidden', !open);
+    toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+    toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+  });
+</script>

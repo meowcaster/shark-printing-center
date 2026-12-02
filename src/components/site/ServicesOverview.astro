@@ -1,0 +1,71 @@
+---
+import { Icon } from 'astro-icon/components';
+import { business } from '~/data/business';
+import { href, ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+  /** Show the section heading (off when the page header already says it). */
+  heading?: boolean;
+  /** How many highlights per service. */
+  limit?: number;
+}
+const { lang, heading = true, limit = 5 } = Astro.props;
+
+// Each service is tied to one process ink, like the logo.
+const inks = [
+  'bg-ink-c text-white',
+  'bg-ink-m text-white',
+  'bg-ink-y text-ink-k',
+];
+---
+
+<section id="services" class="wrap py-16 md:py-24">
+  {heading && <h2 class="text-3xl font-bold md:text-4xl">{ui.sections.services[lang]}</h2>}
+  <div class:list={['grid gap-12 lg:grid-cols-3 lg:gap-0', heading && 'mt-10 md:mt-12']}>
+    {
+      business.services.map((s, i) => {
+        const highlights = s.groups.flatMap((g) => g.items).slice(0, limit);
+        return (
+          <article class="flex flex-col border-heading/10 lg:border-s lg:px-9 lg:first:border-s-0 lg:first:ps-0 lg:last:pe-0">
+            <span class:list={['inline-flex size-14 items-center justify-center rounded-2xl', inks[i % inks.length]]}>
+              <Icon name={s.icon} class="size-7" aria-hidden="true" />
+            </span>
+            <h3 class="mt-5 text-2xl font-bold">
+              <a href={href(`/services/${s.slug}`, lang)} class="hover:text-primary">
+                {s.title[lang]}
+              </a>
+            </h3>
+            <p class="mt-2 text-muted">{s.summary[lang]}</p>
+            <ul class="mt-5 space-y-2.5">
+              {highlights.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name={item.icon} class="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
+                  <span>{item.title[lang]}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
+              <a
+                href={href(`/services/${s.slug}`, lang)}
+                class="inline-flex min-h-11 items-center font-semibold text-primary underline decoration-2 underline-offset-8 hover:text-secondary"
+              >
+                {ui.cta.seeDetails[lang]}
+                <span class="sr-only">: {s.title[lang]}</span>
+              </a>
+              <a
+                href={href('/branches', lang)}
+                data-picker="whatsapp"
+                data-text={s.whatsappText[lang]}
+                class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-heading hover:text-primary"
+              >
+                <Icon name="tabler:brand-whatsapp" class="size-5 text-[#1a9e4b]" aria-hidden="true" />
+                {ui.cta.orderService[lang]}
+              </a>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>

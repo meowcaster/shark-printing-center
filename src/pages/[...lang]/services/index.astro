@@ -1,0 +1,22 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import PageHeader from '~/components/site/PageHeader.astro';
+import ServicesOverview from '~/components/site/ServicesOverview.astro';
+import OrderSteps from '~/components/site/OrderSteps.astro';
+import ClosingCta from '~/components/site/ClosingCta.astro';
+
+import { business } from '~/data/business';
+import { langPaths, toLang, ui } from '~/i18n/ui';
+
+export const getStaticPaths = langPaths;
+
+const lang = toLang(Astro.params.lang);
+const title = ui.nav.services[lang];
+---
+
+<Layout lang={lang} title={title} description={business.hero.lead[lang]}>
+  <PageHeader title={title} lead={business.hero.lead[lang]} />
+  <ServicesOverview lang={lang} heading={false} limit={20} />
+  <OrderSteps lang={lang} />
+  <ClosingCta lang={lang} />
+</Layout>

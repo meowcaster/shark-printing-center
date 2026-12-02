@@ -1,0 +1,109 @@
+---
+import { Icon } from 'astro-icon/components';
+import BrandLogo from './BrandLogo.astro';
+import InkStrip from './InkStrip.astro';
+import { business } from '~/data/business';
+import { href, switchLangPath, ui, type Lang } from '~/i18n/ui';
+import { prettyPhone, telLink } from '~/utils/biz';
+
+export interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+const otherLang: Lang = lang === 'ar' ? 'en' : 'ar';
+
+const pages = [
+  { label: ui.nav.services[lang], to: href('/services', lang) },
+  { label: ui.nav.prices[lang], to: href('/prices', lang) },
+  { label: ui.nav.gallery[lang], to: href('/gallery', lang) },
+  { label: ui.nav.branches[lang], to: href('/branches', lang) },
+];
+---
+
+<footer class="mt-auto bg-heading text-white/80">
+  <InkStrip />
+  <div class="wrap grid gap-10 py-12 md:grid-cols-[1.3fr_1.4fr_0.8fr]">
+    <div>
+      <a href={href('/', lang)} class="inline-block rounded-xl bg-white px-4 py-3">
+        <BrandLogo lang={lang} />
+      </a>
+      <p class="mt-4 max-w-xs text-white/75">{business.hero.lead[lang]}</p>
+      <ul class="mt-5 space-y-2">
+        {
+          business.social.facebook && (
+            <li>
+              <a href={business.social.facebook} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 hover:text-white">
+                <Icon name="tabler:brand-facebook" class="size-5" aria-hidden="true" />
+                {ui.footer.follow[lang]}
+              </a>
+            </li>
+          )
+        }
+        {
+          business.email && (
+            <li>
+              <a href={`mailto:${business.email}`} class="inline-flex min-h-11 items-center gap-2 break-all hover:text-white" dir="ltr">
+                <Icon name="tabler:mail" class="size-5 shrink-0" aria-hidden="true" />
+                {business.email}
+              </a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-base font-semibold text-white">{ui.nav.branches[lang]}</h2>
+      <ul class="mt-4 space-y-4">
+        {
+          business.branches.map((b) => (
+            <li>
+              <a href={href(`/branches/${b.slug}`, lang)} class="font-medium text-white hover:underline">
+                {b.name[lang]}
+              </a>
+              <p class="text-sm text-white/70">{b.address[lang]}</p>
+              {b.phone && (
+                <a href={telLink(b.phone)} class="text-sm text-white/90 hover:text-white" dir="ltr">
+                  {prettyPhone(b.phone, 'en')}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-base font-semibold text-white">{ui.footer.pages[lang]}</h2>
+      <ul class="mt-4 space-y-1">
+        {
+          pages.map((p) => (
+            <li>
+              <a href={p.to} class="inline-flex min-h-10 items-center hover:text-white">
+                {p.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href={switchLangPath(Astro.url.pathname, otherLang)}
+            hreflang={otherLang}
+            lang={otherLang}
+            class="inline-flex min-h-10 items-center gap-1.5 hover:text-white"
+          >
+            <Icon name="tabler:language" class="size-4" aria-hidden="true" />
+            {ui.nav.otherLang[lang]}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="wrap py-5 text-sm text-white/60">
+      © {lang === 'ar' ? year.toLocaleString('ar-EG', { useGrouping: false }) : year}
+      {business.fullName[lang]}. {ui.footer.rights[lang]}.
+    </p>
+  </div>
+</footer>

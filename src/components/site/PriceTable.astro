@@ -1,0 +1,59 @@
+---
+import { business } from '~/data/business';
+import { href, num, ui, type Lang } from '~/i18n/ui';
+
+export interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const money = (n: number) => `${num(new Intl.NumberFormat('en-US').format(n), lang)} ${ui.prices.currency[lang]}`;
+---
+
+<section class="wrap py-12 md:py-20">
+  <p class="max-w-2xl text-muted">{ui.sections.pricesLead[lang]}</p>
+  <div class="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-x-16">
+    {
+      business.prices.map((cat) => (
+        <div>
+          <h2 class="text-2xl font-bold">{cat.title[lang]}</h2>
+          <table class="mt-4 w-full border-collapse text-start">
+            <thead class="sr-only">
+              <tr>
+                <th scope="col">{ui.prices.item[lang]}</th>
+                <th scope="col">{ui.prices.price[lang]}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cat.items.map((p) => (
+                <tr class="border-b border-heading/10">
+                  <th scope="row" class="py-3.5 pe-4 text-start font-normal">
+                    <span class="block font-semibold text-heading">{p.item[lang]}</span>
+                    <span class="text-sm text-muted">{p.unit[lang]}</span>
+                  </th>
+                  <td class="py-3.5 text-end whitespace-nowrap tabular-nums">
+                    {p.price === null ? (
+                      <a
+                        href={href('/branches', lang)}
+                        data-picker="whatsapp"
+                        data-text={`${ui.picker.defaultText[lang]} ${p.item[lang]}`}
+                        class="inline-flex min-h-10 items-center font-semibold text-primary underline decoration-1 underline-offset-4 hover:text-secondary"
+                      >
+                        {ui.cta.askPrice[lang]}
+                      </a>
+                    ) : (
+                      <span class="font-bold text-heading">
+                        {p.from && <span class="text-sm font-normal text-muted">{ui.prices.from[lang]} </span>}
+                        {money(p.price)}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))
+    }
+  </div>
+</section>

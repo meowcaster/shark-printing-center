@@ -9,6 +9,8 @@
  * owner before the site goes live (see TODO-CONFIRM.md).
  */
 
+import instapayLogo from '~/assets/images/payments/instapay.png';
+
 export type Lang = 'ar' | 'en';
 export type T = Record<Lang, string>;
 
@@ -114,9 +116,9 @@ export const business = {
   /** Accepted payment methods (shown in the footer, prices page and FAQ). */
   payments: [
     { icon: 'tabler:cash', label: { ar: 'كاش', en: 'Cash' } },
-    { icon: 'tabler:building-bank', label: { ar: 'إنستاباي', en: 'InstaPay' } },
+    { icon: 'tabler:building-bank', label: { ar: 'إنستاباي', en: 'InstaPay' }, logo: instapayLogo },
     { icon: 'tabler:device-mobile', label: { ar: 'فودافون كاش', en: 'Vodafone Cash' } },
-  ] as { icon: string; label: T }[],
+  ] as { icon: string; label: T; logo?: ImageMetadata }[],
 
   social: {
     facebook: 'https://www.facebook.com/profile.php?id=61584844321927',

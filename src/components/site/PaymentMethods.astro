@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { business } from '~/data/business';
 import { ui, type Lang } from '~/i18n/ui';
@@ -19,12 +20,19 @@ const dark = tone === 'dark';
       business.payments.map((p) => (
         <li
           class:list={[
-            'inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium',
-            dark ? 'bg-white/10 text-white' : 'border border-heading/15 bg-white text-heading',
+            // White badges in both places so brand logos (InstaPay purple) stay readable.
+            'inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-semibold text-heading',
+            !dark && 'border border-heading/15',
           ]}
         >
-          <Icon name={p.icon} class:list={['size-4', dark ? 'text-white/80' : 'text-primary']} aria-hidden="true" />
-          {p.label[lang]}
+          {p.logo ? (
+            <Image src={p.logo} alt={p.label[lang]} height={18} class="h-[18px] w-auto" />
+          ) : (
+            <>
+              <Icon name={p.icon} class="size-4 text-primary" aria-hidden="true" />
+              {p.label[lang]}
+            </>
+          )}
         </li>
       ))
     }

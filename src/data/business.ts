@@ -77,10 +77,18 @@ export interface PriceCategory {
 }
 
 export interface GalleryItem {
-  /** Import local photos from src/assets/images/gallery and put them here. */
+  /** Photo file in src/assets/images/gallery (see `photo()` below). */
   src?: ImageMetadata;
   alt: T;
+  /** Wide photo (2:1): spans two columns in the gallery. */
+  wide?: boolean;
 }
+
+// Every photo in src/assets/images/gallery, looked up by file name.
+const galleryFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/gallery/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+});
+const photo = (file: string) => galleryFiles[`/src/assets/images/gallery/${file}`]?.default;
 
 // ---------------------------------------------------------------------------
 
@@ -520,8 +528,28 @@ export const business = {
     },
   ] as PriceCategory[],
 
-  // TODO: add real photos (see src/assets/images/gallery/README.md)
-  gallery: [] as GalleryItem[],
+  // Work samples from the Shark Facebook page (2026-12-03). First 6 show on the home page.
+  gallery: [
+    { src: photo('business-cards.jpg'), alt: { ar: 'كروت شخصية لأصحاب الأعمال', en: 'Business cards' } },
+    { src: photo('banners-rollups-vinyl.jpg'), alt: { ar: 'بانرات ورول أب وفينيل', en: 'Banners, roll-ups and vinyl' } },
+    { src: photo('wedding-invitations.jpg'), alt: { ar: 'دعوات أفراح', en: 'Wedding invitations' } },
+    { src: photo('trophies.jpg'), alt: { ar: 'دروع تذكارية', en: 'Commemorative plaques' } },
+    { src: photo('menus.jpg'), alt: { ar: 'منيوهات المطاعم والكافيهات', en: 'Restaurant and café menus' } },
+    { src: photo('stamps.jpg'), alt: { ar: 'أختام للمكاتب والشركات', en: 'Rubber stamps' } },
+    { src: photo('shark-banner.jpg'), alt: { ar: 'بانر مركز شارك', en: 'Shark shop banner' }, wide: true },
+    { src: photo('logos.jpg'), alt: { ar: 'تصميم لوجوهات', en: 'Logo design' } },
+    { src: photo('certificates.jpg'), alt: { ar: 'شهادات تقدير', en: 'Certificates' } },
+    { src: photo('sebou-cards.jpg'), alt: { ar: 'كروت السبوع', en: 'Sebou (new baby) cards' } },
+    { src: photo('book-covers.jpg'), alt: { ar: 'أغلفة الكتب والملازم', en: 'Book and handout covers' } },
+    { src: photo('name-stickers.jpg'), alt: { ar: 'استيكرات بأسم الطفل', en: "Children's name stickers" } },
+    { src: photo('prescriptions.jpg'), alt: { ar: 'روشتات طبية للعيادات', en: 'Prescription pads for clinics' } },
+    { src: photo('letterheads.jpg'), alt: { ar: 'ليتر هيد للشركات', en: 'Company letterheads' } },
+    { src: photo('cvs.jpg'), alt: { ar: 'سيرة ذاتية (CV) عربي وإنجليزي', en: 'CVs in Arabic and English' } },
+    { src: photo('binding.jpg'), alt: { ar: 'التغليف بأنواعه', en: 'All kinds of binding' } },
+    { src: photo('id-photos.jpg'), alt: { ar: 'صور شخصية 4×6', en: '4×6 ID photos' } },
+    { src: photo('school-activities.jpg'), alt: { ar: 'الأنشطة المدرسية', en: 'School activity displays' } },
+    { src: photo('school-boards.jpg'), alt: { ar: 'اللوحات المدرسية', en: 'School boards' } },
+  ] as GalleryItem[],
 
   // TODO: confirm answers with the owner
   faqs: [

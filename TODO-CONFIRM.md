@@ -5,7 +5,6 @@ Live preview: https://shark-printing-center.vercel.app
 
 ## Waiting on Seif / the owner
 - [ ] **Google Analytics code** ("G-…"): create the account, send the code, Claude adds it to `src/config.yaml`
-- [ ] **Work photos**: save 6–12 from the Facebook page and send them in the chat
 - [ ] **Job list** on "اعمل معنا": designer, print technician, typist/book formatter, translator, customer service, delivery. Add or remove?
 - [ ] **Logo file**: the original, saved as `src/assets/images/logo.png`
 - [ ] **Fayrouz branch**: 01557389929 (poster) vs 01031933455 (WhatsApp card). Which takes calls, which takes WhatsApp?
@@ -18,7 +17,8 @@ Live preview: https://shark-printing-center.vercel.app
 ## Nice to have
 - [ ] **Prices**: B&W page, color page, binding, 100 business cards, 1,000 flyers, flex banner / vinyl / print & cut per m², official letter, CV, book typing per page, translation per page
 - [ ] **InstaPay / Vodafone Cash details**: show the transfer number on the site, or keep it for WhatsApp only? (site currently says "ask on WhatsApp")
-- [ ] **Photos** (6–12): front of each branch, machines, finished work (cards, banners, vinyl, wedding cards, binding). Put them in `src/assets/images/gallery/`
+- [ ] **Shop photos**: the front of each branch and the machines (the gallery has design work from Facebook; real shop photos would add trust)
+- [ ] **Closing time**: the shop banner says 9am–12 midnight, the site says 9am–1am. Which is right?
 - [ ] **Domain name** to buy, e.g. `sharkprint.com` or `markzshark.com`
 
 ## After launch
@@ -39,4 +39,5 @@ Live preview: https://shark-printing-center.vercel.app
 - [x] "اعمل معنا" / "تعاون معنا" shown at the end of every page
 - [x] Android layout fixed (checked at 320/360/412px)
 - [x] Tap counting ready for Google Analytics: WhatsApp / Call / Directions per branch, form sends
+- [x] Gallery: 19 work photos from the Facebook page, tap to enlarge
 - [x] New service "تصميم المواقع الإلكترونية" (websites) → main contact 01099399929, with price line and FAQ

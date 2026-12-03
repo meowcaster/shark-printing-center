@@ -1,5 +1,9 @@
 ---
-import { Image } from 'astro:assets';
+/**
+ * Work samples. Square tiles (the posters carry text, so nothing is cropped),
+ * wide photos span two columns. Tapping a photo opens it large in a dialog.
+ */
+import { Image, getImage } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { business } from '~/data/business';
 import { href, ui, type Lang } from '~/i18n/ui';
@@ -12,9 +16,16 @@ export interface Props {
 }
 const { lang, limit, heading = true, showMore = false } = Astro.props;
 
-const photos = business.gallery.filter((g) => g.src).slice(0, limit);
+const items = business.gallery.filter((g) => g.src).slice(0, limit);
+const photos = await Promise.all(
+  items.map(async (p) => ({
+    ...p,
+    full: (await getImage({ src: p.src!, width: p.wide ? 1600 : 1080, format: 'webp' })).src,
+  }))
+);
 // Until real photos are added, show empty frames so the layout is visible.
 const placeholders = photos.length ? 0 : (limit ?? 6);
+const viewLabel = lang === 'ar' ? 'تكبير الصورة' : 'View larger';
 ---
 
 <section class="wrap py-16 md:py-24">
@@ -33,17 +44,31 @@ const placeholders = photos.length ? 0 : (limit ?? 6);
       </div>
     )
   }
-  <ul class:list={['grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4', heading && 'mt-10']}>
+  <ul class:list={['grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5', heading && 'mt-10']} data-gallery>
     {
       photos.map((p) => (
-        <li class="overflow-hidden rounded-2xl bg-surface">
-          <Image
-            src={p.src!}
-            alt={p.alt[lang]}
-            widths={[360, 720]}
-            sizes="(min-width: 768px) 33vw, 50vw"
-            class="aspect-[4/3] w-full object-cover"
-          />
+        <li class:list={[p.wide && 'col-span-2']}>
+          <figure>
+            <button
+              type="button"
+              data-full={p.full}
+              data-alt={p.alt[lang]}
+              class="group block w-full overflow-hidden rounded-2xl bg-surface ring-1 ring-heading/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Image
+                src={p.src!}
+                alt={p.alt[lang]}
+                widths={p.wide ? [480, 800, 1200] : [320, 540, 720]}
+                sizes={p.wide ? '(min-width: 768px) 66vw, 100vw' : '(min-width: 768px) 33vw, 50vw'}
+                class:list={[
+                  'w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]',
+                  p.wide ? 'aspect-[2/1]' : 'aspect-square',
+                ]}
+              />
+              <span class="sr-only">{viewLabel}</span>
+            </button>
+            <figcaption class="mt-2 text-sm font-medium text-heading md:text-base">{p.alt[lang]}</figcaption>
+          </figure>
         </li>
       ))
     }
@@ -56,4 +81,45 @@ const placeholders = photos.length ? 0 : (limit ?? 6);
       ))
     }
   </ul>
+
+  {
+    photos.length > 0 && (
+      <dialog
+        data-gallery-dialog
+        class="m-auto max-h-[92dvh] w-[min(92vw,56rem)] max-w-none overflow-visible border-0 bg-transparent p-0 backdrop:bg-black/80"
+      >
+        <img data-gallery-img alt="" class="mx-auto max-h-[82dvh] w-auto rounded-xl bg-white" />
+        <p data-gallery-caption class="mt-3 text-center font-medium text-white" />
+        <button
+          type="button"
+          data-gallery-close
+          class="absolute -top-3 end-0 inline-flex size-11 -translate-y-full items-center justify-center rounded-full bg-white text-heading shadow"
+        >
+          <Icon name="tabler:x" class="size-5" aria-hidden="true" />
+          <span class="sr-only">{ui.nav.close[lang]}</span>
+        </button>
+      </dialog>
+    )
+  }
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((grid) => {
+    const dialog = grid.parentElement?.querySelector<HTMLDialogElement>('[data-gallery-dialog]');
+    if (!dialog) return;
+    const img = dialog.querySelector<HTMLImageElement>('[data-gallery-img]')!;
+    const caption = dialog.querySelector<HTMLElement>('[data-gallery-caption]')!;
+    grid.addEventListener('click', (e) => {
+      const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-full]');
+      if (!btn) return;
+      img.src = btn.dataset.full || '';
+      img.alt = btn.dataset.alt || '';
+      caption.textContent = btn.dataset.alt || '';
+      dialog.showModal();
+    });
+    dialog.querySelector('[data-gallery-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+</script>

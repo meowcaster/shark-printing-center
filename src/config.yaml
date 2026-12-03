@@ -61,6 +61,8 @@ analytics:
     googleAnalytics:
       # Shop account markzshark26@gmail.com, property "Shark website"
       id: 'G-G9751DDQXN'
+      # Load gtag normally (Partytown isn't enabled in astro.config.ts)
+      partytown: false
 
 ui:
   theme: 'light:only'

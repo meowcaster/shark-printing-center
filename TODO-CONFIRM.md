@@ -4,7 +4,6 @@ What's waiting, what's done. Answers go into `src/data/business.ts` (just send t
 Live preview: https://shark-printing-center.vercel.app
 
 ## Waiting on Seif / the owner
-- [ ] **Google Analytics code** ("G-…"): create the account, send the code, Claude adds it to `src/config.yaml`
 - [ ] **Job list** on "اعمل معنا": designer, print technician, typist/book formatter, translator, customer service, delivery. Add or remove?
 - [ ] **Logo file**: the original, saved as `src/assets/images/logo.png`
 - [ ] **Fayrouz branch**: 01557389929 (poster) vs 01031933455 (WhatsApp card). Which takes calls, which takes WhatsApp?
@@ -39,5 +38,6 @@ Live preview: https://shark-printing-center.vercel.app
 - [x] "اعمل معنا" / "تعاون معنا" shown at the end of every page
 - [x] Android layout fixed (checked at 320/360/412px)
 - [x] Tap counting ready for Google Analytics: WhatsApp / Call / Directions per branch, form sends
+- [x] Google Analytics live (G-G9751DDQXN, shop account markzshark26@gmail.com)
 - [x] Gallery: 19 work photos from the Facebook page, tap to enlarge
 - [x] New service "تصميم المواقع الإلكترونية" (websites) → main contact 01099399929, with price line and FAQ

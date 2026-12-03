@@ -59,7 +59,8 @@ apps:
 analytics:
   vendors:
     googleAnalytics:
-      id: null
+      # Shop account markzshark26@gmail.com, property "Shark website"
+      id: 'G-G9751DDQXN'
 
 ui:
   theme: 'light:only'

@@ -38,6 +38,9 @@ export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegra
           base: SITE.base,
 
           trailingSlash: SITE.trailingSlash ? 'always' : 'never',
+          // 'file' writes /branches.html (served at /branches) so hosts like
+          // Cloudflare Pages don't redirect every page to a trailing slash.
+          build: { format: SITE.trailingSlash ? 'directory' : 'file' },
 
           vite: {
             plugins: [

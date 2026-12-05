@@ -112,6 +112,29 @@ export const business = {
   /** Longer name used in page titles and search results. */
   fullName: { ar: 'مركز شارك للطباعة', en: 'Shark Printing Center' } as T,
   city: { ar: 'بورفؤاد، بورسعيد', en: 'Port Fouad, Port Said' } as T,
+  /** Short place name added to every page title. */
+  town: { ar: 'بورفؤاد', en: 'Port Fouad' } as T,
+
+  /**
+   * The words people type into Google when they want to print, in both languages.
+   * Used in the home page title and description, and in the data Google reads about the business.
+   */
+  seo: {
+    homeTitle: {
+      ar: 'مطبعة ومكتبة تصوير مستندات في بورفؤاد وبورسعيد',
+      en: 'Print & Copy Shop in Port Fouad, Port Said',
+    } as T,
+    homeDescription: {
+      ar: 'مطبعة ومكتبة في بورفؤاد وبورسعيد: طباعة وتصوير مستندات، بانرات وفينيل، كروت شخصية ودعوات، كتابة وترجمة، وخدمات حكومية أونلاين. ٣ فروع وتوصيل للبيت.',
+      en: 'Print and copy shop in Port Fouad, Port Said: printing, photocopies, banners, business cards, invitations, typing and translation. 3 branches, home delivery.',
+    } as T,
+    /** Other names people use for the shop (the old Google listing was "مكتبة شارك"). */
+    alternateNames: ['مكتبة شارك', 'مركز شارك', 'مطبعة شارك', 'Shark Center', 'Shark Print Center'],
+    keywords: {
+      ar: ['مطبعة', 'طباعة', 'مكتبة', 'تصوير مستندات', 'طباعة ملونة', 'بانرات', 'فينيل', 'فليكس', 'رول أب', 'كروت شخصية', 'دعوات أفراح', 'أختام', 'دروع', 'شهادات تقدير', 'تغليف', 'كتابة وتنسيق', 'ترجمة', 'سيرة ذاتية', 'خدمات حكومية أونلاين', 'بورفؤاد', 'بورسعيد'],
+      en: ['print shop', 'printing', 'copy shop', 'photocopying', 'colour printing', 'banners', 'vinyl', 'flex', 'roll-up', 'business cards', 'wedding invitations', 'rubber stamps', 'plaques', 'certificates', 'binding', 'typing and formatting', 'translation', 'CV', 'online government services', 'Port Fouad', 'Port Said'],
+    } as { ar: string[]; en: string[] },
+  },
 
   /** Brand colors, taken from the logo (CMYK ink drops + cyan "SHARK"). */
   colors: {

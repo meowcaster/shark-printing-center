@@ -31,7 +31,8 @@ export interface Props {
 const { lang, title, description, noindex = false } = Astro.props;
 
 const name = business.fullName[lang];
-const fullTitle = title ? `${title} | ${name}` : `${name} | ${business.city[lang]}`;
+// Every title carries the place name so local "print shop near me" searches match.
+const fullTitle = title ? `${title} | ${name} – ${business.town[lang]}` : `${name} | ${business.seo.homeTitle[lang]}`;
 
 const path = Astro.url.pathname;
 const altAr = new URL(switchLangPath(path, 'ar'), SITE.site).toString();

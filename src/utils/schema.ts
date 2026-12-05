@@ -7,17 +7,35 @@ import { business, type Branch } from '~/data/business';
 import { href, type Lang } from '~/i18n/ui';
 import { hoursSchema } from '~/utils/biz';
 
+import ogImage from '~/assets/images/og-shark.png';
+
 const abs = (path: string) => new URL(path, SITE.site).toString();
 const orgId = `${abs(href('/', 'ar'))}#organization`;
 
 const intlPhone = (p: string) => (p.startsWith('0') ? `+20${p.slice(1)}` : p);
+
+/** Every name people might search for, in both languages. */
+const allNames = () => [
+  ...new Set([business.fullName.ar, business.fullName.en, business.name.ar, ...business.seo.alternateNames]),
+];
+
+/** What the shop does, in the page's language (helps "printing" and "مطبعة" searches match). */
+const searchInfo = (lang: Lang) => ({
+  description: business.seo.homeDescription[lang],
+  keywords: business.seo.keywords[lang].join(', '),
+  knowsAbout: business.services.map((s) => s.title[lang]),
+  image: abs(ogImage.src),
+  sameAs: [business.social.facebook].filter(Boolean),
+});
 
 export const branchSchema = (b: Branch, lang: Lang) => ({
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   '@id': `${abs(href(`/branches/${b.slug}`, 'ar'))}#place`,
   name: `${business.name[lang]} – ${b.name[lang]}`,
+  alternateName: allNames(),
   url: abs(href(`/branches/${b.slug}`, lang)),
+  ...searchInfo(lang),
   parentOrganization: { '@id': orgId },
   ...(b.phone ? { telephone: intlPhone(b.phone) } : {}),
   address: {
@@ -38,9 +56,9 @@ export const organizationSchema = (lang: Lang) => ({
   '@type': 'Organization',
   '@id': orgId,
   name: business.fullName[lang],
-  alternateName: [business.name.ar, business.name.en],
+  alternateName: allNames(),
   url: abs(href('/', lang)),
+  ...searchInfo(lang),
   ...(business.email ? { email: business.email } : {}),
-  sameAs: [business.social.facebook].filter(Boolean),
   department: business.branches.map((b) => ({ '@id': `${abs(href(`/branches/${b.slug}`, 'ar'))}#place` })),
 });

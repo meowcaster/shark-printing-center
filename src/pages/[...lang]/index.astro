@@ -19,7 +19,7 @@ const lang = toLang(Astro.params.lang);
 const schema = [organizationSchema(lang), ...business.branches.map((b) => branchSchema(b, lang))];
 ---
 
-<Layout lang={lang} description={business.hero.lead[lang]}>
+<Layout lang={lang} description={business.seo.homeDescription[lang]}>
   <StructuredData slot="head" schema={schema} />
   <ProofHero lang={lang} />
   <ServicesOverview lang={lang} />

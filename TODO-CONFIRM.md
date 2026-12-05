@@ -1,7 +1,7 @@
 # Shark Printing Center: tracking list
 
 What's waiting, what's done. Answers go into `src/data/business.ts` (just send them to Claude).
-Live preview: https://shark-printing-center.vercel.app
+Live site: https://sharkcentereg.com (old link https://shark-printing-center.vercel.app redirects there)
 
 ## Waiting on Seif / the owner
 - [ ] **Job list** on "اعمل معنا": designer, print technician, typist/book formatter, translator, customer service, delivery. Add or remove?

@@ -1,7 +1,7 @@
 site:
-  # TODO: real domain once bought (GitHub Pages overrides this with SITE_URL/SITE_BASE)
+  # Live domain (Vercel's SITE_URL env var must match it)
   name: 'مركز شارك للطباعة'
-  site: 'https://example.com'
+  site: 'https://sharkcentereg.com'
   base: '/'
   trailingSlash: false
 

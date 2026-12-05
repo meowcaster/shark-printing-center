@@ -11,5 +11,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://sharkcentereg.com/$1",
+      "permanent": true
+    }
   ]
 }

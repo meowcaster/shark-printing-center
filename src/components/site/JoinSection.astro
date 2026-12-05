@@ -1,7 +1,7 @@
 ---
 // Two doors on the home page: people who want a job, and businesses that want to work with Shark.
 import { Icon } from 'astro-icon/components';
-import { href, ui, type Lang } from '~/i18n/ui';
+import { href, pagePath, ui, type Lang } from '~/i18n/ui';
 
 export interface Props {
   lang: Lang;
@@ -27,7 +27,7 @@ const doors = [
   },
 ];
 // On /careers or /partners, only offer the other door.
-const here = Astro.url.pathname.replace(/\/$/, '');
+const here = pagePath(Astro.url.pathname).replace(/\/$/, '');
 const shown = doors.filter((d) => d.to !== here);
 ---
 

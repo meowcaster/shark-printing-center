@@ -30,8 +30,12 @@ export const href = (path: string, lang: Lang) => {
   return withBase(lang === 'ar' ? clean || '/' : `/en${clean}`);
 };
 
+/** The page's clean path: Astro.url.pathname is '/branches.html' or '/index.html' when pages build as files. */
+export const pagePath = (pathname: string) => pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '$1') || '/';
+
 /** The same page in the other language. */
-export const switchLangPath = (pathname: string, to: Lang) => {
+export const switchLangPath = (rawPath: string, to: Lang) => {
+  const pathname = pagePath(rawPath);
   const noBase = BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) || '/' : pathname;
   const page = noBase.replace(/^\/en(?=\/|$)/, '').replace(/\/$/, '') || '/';
   return href(page, to);

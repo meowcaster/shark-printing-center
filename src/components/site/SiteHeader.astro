@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import BrandLogo from './BrandLogo.astro';
-import { href, switchLangPath, ui, type Lang } from '~/i18n/ui';
+import { href, pagePath, switchLangPath, ui, type Lang } from '~/i18n/ui';
 
 export interface Props {
   lang: Lang;
@@ -22,7 +22,7 @@ const mobileLinks = [
   { label: ui.join.navPartners[lang], to: href('/partners', lang) },
 ];
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = pagePath(Astro.url.pathname).replace(/\/$/, '') || '/';
 const home = href('/', lang);
 const isActive = (to: string) => (to === home ? path === home : path === to || path.startsWith(`${to}/`));
 const otherLang: Lang = lang === 'ar' ? 'en' : 'ar';
